@@ -50,6 +50,7 @@ body {
     --sans: 'Inter', -apple-system, 'Segoe UI', 'Noto Sans SC',
         'PingFang SC', sans-serif;
     --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    --frost-grain: url("data:image/png;base64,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");
 }
 
 /* ---------- Top Nav ---------- */
@@ -121,16 +122,110 @@ body {
     align-self: start;
 }
 
-.avatar {
+/* Colorless Matte Frosted-Glass Avatar Frame (wraps ONLY portrait image) */
+.avatar-card {
+    position: relative;
+    overflow: hidden;
     width: 100%;
-    max-width: 200px;
+    max-width: 208px;
+    padding: 11px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+    background-color: rgba(246, 247, 249, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    -webkit-box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.055),
+        inset 0 2px 4px rgba(255, 255, 255, 0.96),
+        inset 2px 0 4px rgba(255, 255, 255, 0.72),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.045),
+        0 4px 12px -2px rgba(15, 23, 42, 0.04),
+        0 14px 30px -10px rgba(15, 23, 42, 0.085);
+    box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.055),
+        inset 0 2px 4px rgba(255, 255, 255, 0.96),
+        inset 2px 0 4px rgba(255, 255, 255, 0.72),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.045),
+        0 4px 12px -2px rgba(15, 23, 42, 0.04),
+        0 14px 30px -10px rgba(15, 23, 42, 0.085);
+    transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.26s ease;
+}
+
+/* Whisper-faint blurred ambient refraction from the portrait itself */
+.avatar-card::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    background: url("../assets/img/personal_photo.jpg") center 18% / cover no-repeat;
+    -webkit-filter: blur(22px) saturate(85%) brightness(1.18);
+    filter: blur(22px) saturate(85%) brightness(1.18);
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Velvety neutral matte frosted-glass surface */
+.avatar-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(248, 249, 251, 0.66);
+    background-image: var(--frost-grain);
+    backdrop-filter: saturate(150%) blur(24px);
+    -webkit-backdrop-filter: saturate(150%) blur(24px);
+    -webkit-box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.95),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.04);
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.95),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.04);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.avatar-card:hover {
+    transform: translateY(-1.5px);
+    background-color: rgba(250, 251, 252, 0.78);
+    -webkit-box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.095),
+        inset 0 2px 5px #ffffff,
+        inset 2px 0 4px rgba(255, 255, 255, 0.85),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.05),
+        0 6px 16px -2px rgba(15, 23, 42, 0.05),
+        0 18px 36px -10px rgba(15, 23, 42, 0.11);
+    box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.095),
+        inset 0 2px 5px #ffffff,
+        inset 2px 0 4px rgba(255, 255, 255, 0.85),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.05),
+        0 6px 16px -2px rgba(15, 23, 42, 0.05),
+        0 18px 36px -10px rgba(15, 23, 42, 0.11);
+}
+
+.avatar {
+    position: relative;
+    z-index: 2;
+    width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
+    object-position: center 18%;
     display: block;
-    border-radius: 4px;
-    margin-bottom: 22px;
-    filter: grayscale(15%) contrast(0.96);
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.92);
     background: var(--bg-soft);
+    -webkit-box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.055),
+        0 6px 16px -4px rgba(15, 23, 42, 0.12);
+    box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.055),
+        0 6px 16px -4px rgba(15, 23, 42, 0.12);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.avatar-card:hover .avatar {
+    transform: scale(1.012);
 }
 
 .sidebar-name {
@@ -249,23 +344,26 @@ body {
 }
 
 .section-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
     font-family: var(--serif);
     font-weight: 600;
     font-size: 1.375rem;
     margin: 0 0 18px;
-    padding-bottom: 22px;
+    padding-bottom: 18px;
     position: relative;
     letter-spacing: 0.01em;
     color: var(--accent);
 }
 
 /* Editorial split rule:
-   left  32px  → 3px deep-green accent bar
+   left  28px  → 3px rounded accent bar aligned beneath the 28px icon
    right rest  → 1px light-gray hairline  */
 .section-title::before {
     content: "";
     position: absolute;
-    left: 32px;
+    left: 34px;
     right: 0;
     bottom: 5px;
     height: 1px;
@@ -277,18 +375,44 @@ body {
     position: absolute;
     left: 0;
     bottom: 4px;
-    width: 32px;
+    width: 28px;
     height: 3px;
+    border-radius: 999px;
     background: var(--accent);
 }
 
-/* Icon prefix in section titles */
-.section-title .bi {
-    color: var(--accent);
-    font-size: 0.875em;
-    margin-right: 10px;
-    vertical-align: -2px;
-    font-weight: normal;
+#about .section-title::after {
+    background: -webkit-linear-gradient(left, #e06d55, #f39d7c);
+    background: linear-gradient(90deg, #e06d55, #f39d7c);
+}
+
+#news .section-title::after {
+    background: -webkit-linear-gradient(left, #4f6ef7, #7c5dfa);
+    background: linear-gradient(90deg, #4f6ef7, #7c5dfa);
+}
+
+#publications .section-title::after {
+    background: -webkit-linear-gradient(left, #189b7c, #38bfa1);
+    background: linear-gradient(90deg, #189b7c, #38bfa1);
+}
+
+#awards .section-title::after {
+    background: -webkit-linear-gradient(left, #d98818, #f4bd46);
+    background: linear-gradient(90deg, #d98818, #f4bd46);
+}
+
+.section-title .section-ico {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: block;
+    -webkit-filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.10));
+    filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.10));
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.content-section:hover .section-title .section-ico {
+    transform: translateY(-1px) scale(1.04);
 }
 
 /* ---------- Markdown body ---------- */
@@ -361,55 +485,111 @@ body {
     color: var(--text-mute);
 }
 
+/* ============================================================
+   TRANSLUCENT MATTE FROSTED-GLASS CARDS (Neutral Mist Quartz)
+   Inspired by tactile frosted glass slabs:
+   - Pure colorless translucent frosted mist (zero artificial blue dye)
+   - Fine sandblasted matte micro-grain texture
+   - Thick cushioned translucent inner bevel (soft top-left bloom +
+     gentle bottom-right thickness depth)
+   - Airy, neutral floating ambient shadow on pure white #ffffff
+   ============================================================ */
+
 /* ---------- Publication Cards ---------- */
 .pub-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--border-strong);
-    border-radius: 4px;
-    padding: 16px 18px 14px;
-    margin-bottom: 12px;
-    transition: border-color 0.18s ease, transform 0.18s ease,
-        box-shadow 0.18s ease;
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(246, 247, 249, 0.62);
+    background-image:
+        var(--frost-grain),
+        -webkit-linear-gradient(315deg, rgba(255, 255, 255, 0.54) 0%, rgba(246, 247, 249, 0.36) 55%, rgba(238, 240, 244, 0.44) 100%);
+    background-image:
+        var(--frost-grain),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.54) 0%, rgba(246, 247, 249, 0.36) 55%, rgba(238, 240, 244, 0.44) 100%);
+    backdrop-filter: saturate(150%) blur(24px);
+    -webkit-backdrop-filter: saturate(150%) blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    border-radius: 16px;
+    padding: 18px 22px 17px;
+    margin-bottom: 14px;
+    -webkit-box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.052),
+        inset 0 2px 4px rgba(255, 255, 255, 0.96),
+        inset 2px 0 5px rgba(255, 255, 255, 0.72),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.042),
+        0 4px 12px -2px rgba(15, 23, 42, 0.035),
+        0 14px 30px -10px rgba(15, 23, 42, 0.075);
+    box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.052),
+        inset 0 2px 4px rgba(255, 255, 255, 0.96),
+        inset 2px 0 5px rgba(255, 255, 255, 0.72),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.042),
+        0 4px 12px -2px rgba(15, 23, 42, 0.035),
+        0 14px 30px -10px rgba(15, 23, 42, 0.075);
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pub-card:hover {
-    border-color: #d0d0d0;
-    border-left-color: var(--accent);
-    transform: translateX(2px);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    background-color: rgba(251, 252, 253, 0.80);
+    transform: translateY(-2px);
+    -webkit-box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.092),
+        inset 0 2px 5px #ffffff,
+        inset 2px 0 5px rgba(255, 255, 255, 0.86),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.048),
+        0 6px 16px -2px rgba(15, 23, 42, 0.048),
+        0 18px 36px -10px rgba(15, 23, 42, 0.105);
+    box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.092),
+        inset 0 2px 5px #ffffff,
+        inset 2px 0 5px rgba(255, 255, 255, 0.86),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.048),
+        0 6px 16px -2px rgba(15, 23, 42, 0.048),
+        0 18px 36px -10px rgba(15, 23, 42, 0.105);
 }
 
 .pub-title {
     font-family: var(--serif);
     font-size: 1.0625rem;
     font-weight: 600;
-    color: var(--text);
-    line-height: 1.42;
+    color: #181a1f;
+    line-height: 1.44;
     margin-bottom: 6px;
+    transition: color 0.2s ease;
+}
+
+.pub-card:hover .pub-title {
+    color: var(--accent);
 }
 
 .pub-authors {
-    font-size: 0.9rem;
-    color: var(--text-soft);
-    line-height: 1.55;
-    margin-bottom: 4px;
+    font-size: 0.895rem;
+    color: #4b5059;
+    line-height: 1.58;
+    margin-bottom: 5px;
 }
 
 .pub-authors strong {
     font-weight: 600;
-    color: var(--text);
+    color: #182334;
+    text-decoration: underline;
+    text-decoration-color: rgba(30, 58, 95, 0.26);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
 }
 
 .pub-venue {
-    font-size: 0.875rem;
-    color: var(--text-mute);
-    line-height: 1.55;
+    font-size: 0.86rem;
+    color: #747a85;
+    line-height: 1.66;
 }
 
 .pub-venue em {
     font-style: italic;
-    color: var(--text-soft);
+    color: #3f4550;
 }
 
 .pub-venue strong {
@@ -417,51 +597,61 @@ body {
     font-weight: 500;
 }
 
-/* ---------- Tag pills (CCF rank / honor / venue) ----------
-   CCF-A deep red · CCF-B deep blue · CCF-C green
-   honor gold · venue neutral gray                            */
+/* ---------- Restrained Frosted Glass Badges ---------- */
 .pub-rank {
     display: inline-block;
-    margin-left: 6px;
-    padding: 1px 7px;
-    border-radius: 3px;
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    line-height: 1.6;
-    vertical-align: 2px;
+    margin: 2px 5px 2px 0;
+    padding: 1.5px 8.5px;
+    border-radius: 7px;
+    font-family: var(--sans);
+    font-size: 0.685rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.55;
+    vertical-align: 1px;
     white-space: nowrap;
+    -webkit-box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.90),
+        0 1px 2px rgba(15, 23, 42, 0.025);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.90),
+        0 1px 2px rgba(15, 23, 42, 0.025);
+}
+
+.pub-venue .pub-rank:first-of-type,
+.pub-en-venue .pub-rank:first-of-type,
+.news-body .pub-rank:first-of-type {
+    margin-left: 4px;
 }
 
 .pub-rank.ccf-a {
-    color: #a93226;
-    background: rgba(169, 50, 38, 0.07);
-    border: 1px solid rgba(169, 50, 38, 0.32);
+    color: #a62c22;
+    background: rgba(255, 242, 241, 0.84);
+    border: 1px solid rgba(180, 52, 40, 0.20);
 }
 
 .pub-rank.ccf-b {
-    color: #2c5f97;
-    background: rgba(44, 95, 151, 0.07);
-    border: 1px solid rgba(44, 95, 151, 0.32);
+    color: #245088;
+    background: rgba(240, 246, 255, 0.84);
+    border: 1px solid rgba(44, 95, 151, 0.20);
 }
 
 .pub-rank.ccf-c {
-    color: #327a63;
-    background: rgba(50, 122, 99, 0.08);
-    border: 1px solid rgba(50, 122, 99, 0.32);
+    color: #1f6b56;
+    background: rgba(238, 250, 246, 0.84);
+    border: 1px solid rgba(36, 122, 98, 0.20);
 }
 
 .pub-rank.honor {
-    color: #a87b1f;
-    background: rgba(217, 168, 63, 0.1);
-    border: 1px solid rgba(217, 168, 63, 0.38);
+    color: #966414;
+    background: rgba(255, 249, 234, 0.86);
+    border: 1px solid rgba(205, 148, 42, 0.24);
 }
 
 .pub-rank.venue {
-    color: #777777;
-    background: #f7f7f5;
-    border: 1px solid #e3e3e0;
+    color: #545a64;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(15, 23, 42, 0.09);
 }
 
 .pub-note {
@@ -472,38 +662,51 @@ body {
     line-height: 1.5;
 }
 
-/* Bilingual pub-card: stacked Chinese (primary) + English (secondary) */
+/* Bilingual pub-card: nested translucent glass inset module (echoes layered frosted sub-card) */
 .pub-card-bilingual .pub-en {
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px dashed var(--border);
+    margin-top: 13px;
+    padding: 12px 15px 11px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    -webkit-box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.048),
+        inset 0 1px 2px rgba(255, 255, 255, 0.90),
+        inset 0 -1px 2px rgba(15, 23, 42, 0.024);
+    box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.048),
+        inset 0 1px 2px rgba(255, 255, 255, 0.90),
+        inset 0 -1px 2px rgba(15, 23, 42, 0.024);
 }
 
 .pub-en-title {
     font-family: var(--serif);
     font-size: 0.9375rem;
     font-weight: 500;
-    color: var(--text-soft);
+    color: #3d424b;
     line-height: 1.42;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
 }
 
 .pub-en-authors {
     font-size: 0.8125rem;
-    color: var(--text-mute);
+    color: #747a85;
     line-height: 1.55;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
 }
 
 .pub-en-authors strong {
     font-weight: 600;
-    color: var(--text-soft);
+    color: #333c4a;
+    text-decoration: underline;
+    text-decoration-color: rgba(30, 58, 95, 0.22);
+    text-underline-offset: 2.5px;
 }
 
 .pub-en-venue {
     font-size: 0.8125rem;
-    color: var(--text-mute);
-    line-height: 1.55;
+    color: #747a85;
+    line-height: 1.62;
 }
 
 .pub-en-venue em {
@@ -519,8 +722,10 @@ body {
 /* ---------- Hobby icons (colorful, in About) ---------- */
 .hobby-ico {
     margin-right: 4px;
-    font-size: 0.95em;
-    vertical-align: -1.5px;
+    font-size: 1em;
+    vertical-align: -0.22em;
+    -webkit-filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.08));
+    filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.08));
 }
 
 .ico-snooker {
@@ -543,49 +748,98 @@ body {
     color: #e2725b; /* coral */
 }
 
-/* ---------- News Cards ---------- */
+/* ---------- News Cards (Colorless Matte Frosted Glass) ---------- */
 .news-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 
 .news-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--border-strong);
-    border-radius: 4px;
-    padding: 14px 18px;
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(246, 247, 249, 0.62);
+    background-image:
+        var(--frost-grain),
+        -webkit-linear-gradient(315deg, rgba(255, 255, 255, 0.54) 0%, rgba(246, 247, 249, 0.36) 55%, rgba(238, 240, 244, 0.44) 100%);
+    background-image:
+        var(--frost-grain),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.54) 0%, rgba(246, 247, 249, 0.36) 55%, rgba(238, 240, 244, 0.44) 100%);
+    backdrop-filter: saturate(150%) blur(24px);
+    -webkit-backdrop-filter: saturate(150%) blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    border-radius: 16px;
+    padding: 14px 20px;
     display: grid;
-    grid-template-columns: 88px 1fr;
-    gap: 18px;
-    align-items: baseline;
-    transition: border-color 0.18s ease, transform 0.18s ease,
-        box-shadow 0.18s ease;
+    grid-template-columns: 82px 1fr;
+    gap: 16px;
+    align-items: start;
+    -webkit-box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.052),
+        inset 0 2px 4px rgba(255, 255, 255, 0.96),
+        inset 2px 0 5px rgba(255, 255, 255, 0.72),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.042),
+        0 4px 12px -2px rgba(15, 23, 42, 0.035),
+        0 14px 30px -10px rgba(15, 23, 42, 0.075);
+    box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.052),
+        inset 0 2px 4px rgba(255, 255, 255, 0.96),
+        inset 2px 0 5px rgba(255, 255, 255, 0.72),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.042),
+        0 4px 12px -2px rgba(15, 23, 42, 0.035),
+        0 14px 30px -10px rgba(15, 23, 42, 0.075);
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .news-card:hover {
-    border-color: #d0d0d0;
-    border-left-color: var(--accent);
-    transform: translateX(2px);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    background-color: rgba(251, 252, 253, 0.80);
+    transform: translateY(-2px);
+    -webkit-box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.092),
+        inset 0 2px 5px #ffffff,
+        inset 2px 0 5px rgba(255, 255, 255, 0.86),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.048),
+        0 6px 16px -2px rgba(15, 23, 42, 0.048),
+        0 18px 36px -10px rgba(15, 23, 42, 0.105);
+    box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.092),
+        inset 0 2px 5px #ffffff,
+        inset 2px 0 5px rgba(255, 255, 255, 0.86),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.048),
+        0 6px 16px -2px rgba(15, 23, 42, 0.048),
+        0 18px 36px -10px rgba(15, 23, 42, 0.105);
 }
 
 .news-date {
-    font-family: var(--serif);
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--text-mute);
-    letter-spacing: 0.02em;
-    text-align: right;
-    line-height: 1.4;
+    font-family: var(--sans);
+    font-size: 0.745rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #475569;
+    letter-spacing: 0.01em;
+    text-align: center;
+    line-height: 1.45;
     white-space: nowrap;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(15, 23, 42, 0.075);
+    border-radius: 8px;
+    padding: 2.5px 8px;
+    margin-top: 1.5px;
+    -webkit-box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 1px 2px rgba(15, 23, 42, 0.024);
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 1px 2px rgba(15, 23, 42, 0.024);
 }
 
 .news-body {
-    font-size: 0.9375rem;
+    font-size: 0.93rem;
     color: var(--text);
-    line-height: 1.65;
+    line-height: 1.68;
 }
 
 .news-body strong {
@@ -641,9 +895,15 @@ body {
         border-bottom: 1px solid var(--border);
     }
 
-    .avatar {
-        max-width: 130px;
+    .avatar-card {
+        max-width: 148px;
+        padding: 9px;
+        border-radius: 17px;
         margin: 0 auto 16px;
+    }
+
+    .avatar {
+        border-radius: 9px;
     }
 
     .sidebar-name-cn {
@@ -676,7 +936,9 @@ body {
     }
 
     .news-date {
-        text-align: left;
+        justify-self: start;
+        width: auto;
+        display: inline-block;
     }
 
     .pub-note {
