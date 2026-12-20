@@ -98,21 +98,59 @@
 <article class="life-card" id="hobby-singing">
   <div class="life-card-head">
     <div class="life-card-title">
-      <span class="life-ico-group"><svg class="life-ico" width="20" height="20" viewBox="0 0 64 64"  aria-hidden="true"><defs><radialGradient id="hb_mcHd" cx="0.34" cy="0.28" r="0.78"><stop offset="0" stop-color="#ffffff"/><stop offset="0.42" stop-color="#dbe4f0"/><stop offset="0.78" stop-color="#7c8da6"/><stop offset="1" stop-color="#475569"/></radialGradient><linearGradient id="hb_mcBd" x1="0" y1="0" x2="1" y2="0.8"><stop offset="0" stop-color="#4f7df9"/><stop offset="0.52" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient><linearGradient id="hb_mcRg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f8fafc"/><stop offset="0.5" stop-color="#94a3b8"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient></defs><path d="M13.5 13.5 V23 A3.3 3.3 0 1 1 11 20 V11 L20.5 8.8 V18 A3.3 3.3 0 1 1 18 15 V12.3 Z" fill="#ec4899"/><path d="M13.3 53.5 C8.5 57.5 10.5 60.5 16.5 60.2 C20.8 60 24 57.8 27 55.2" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><g transform="translate(33,32) rotate(42)"><path d="M-8 -3.8 L8 -3.8 L5.2 24 C5 26 3.2 27.4 0 27.4 C-3.2 27.4 -5 26 -5.2 24 Z" fill="url(#hb_mcBd)"/><path d="M-5.8 -2 L-2.4 -2 L-1.4 24.5 L-3.6 24.5 Z" fill="#ffffff" opacity="0.28"/><rect x="-1.9" y="5.5" width="20" height="20" rx="1.9" fill="#7dd3fc"/><rect x="-3.4" y="26.5" width="20" height="20" rx="1.3" fill="#94a3b8"/><circle cx="0" cy="-14" r="13.4" fill="url(#hb_mcHd)"/><path d="M-9.8 -20 Q0 -23.8 9.8 -20" fill="none" stroke="#475569" stroke-opacity="0.45" stroke-width="1.3"/><path d="M-12 -15 Q0 -18.8 12 -15" fill="none" stroke="#475569" stroke-opacity="0.45" stroke-width="1.3"/><path d="M-10.5 -9.6 Q0 -13 10.5 -9.6" fill="none" stroke="#475569" stroke-opacity="0.45" stroke-width="1.3"/><ellipse cx="-4.8" cy="-19.5" rx="4.4" ry="2.5" fill="#ffffff" opacity="0.88" transform="rotate(-22 -4.8 -19.5)"/><rect x="-13.8" y="-15.2" width="20" height="20" rx="1.6" fill="url(#hb_mcRg)" stroke="#475569" stroke-opacity="0.3" stroke-width="0.6"/><rect x="-8.4" y="-4.8" width="20" height="20" rx="1.2" fill="url(#hb_mcRg)"/></g></svg></span>
+      <span class="life-ico-group"><svg class="life-ico" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="hb_mcHd" cx="0.34" cy="0.28" r="0.76"><stop offset="0" stop-color="#ffffff"/><stop offset="0.46" stop-color="#e2e8f0"/><stop offset="0.82" stop-color="#94a3b8"/><stop offset="1" stop-color="#64748b"/></radialGradient><linearGradient id="hb_mcBd" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stop-color="#60a5fa"/><stop offset="0.38" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient><linearGradient id="hb_mcRg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbd5e1"/><stop offset="0.28" stop-color="#ffffff"/><stop offset="0.72" stop-color="#94a3b8"/><stop offset="1" stop-color="#64748b"/></linearGradient><clipPath id="hb_mcCl"><circle cx="0" cy="-14.5" r="12.6"/></clipPath></defs><path d="M12.2 14.8 V24.2 A3.2 3.2 0 1 1 9.6 21.2 V12 L20.4 9.2 V18.8 A3.2 3.2 0 1 1 17.8 15.8 V12.8 Z" fill="#ec4899"/><g transform="translate(34,33) rotate(40)"><circle cx="0" cy="-14.5" r="12.6" fill="url(#hb_mcHd)" stroke="#64748b" stroke-opacity="0.32" stroke-width="0.9"/><g clip-path="url(#hb_mcCl)"><path d="M-11.2 -20.4 Q0 -23.4 11.2 -20.4" fill="none" stroke="#64748b" stroke-opacity="0.30" stroke-width="1.2"/><path d="M-11.2 -8.4 Q0 -11.0 11.2 -8.4" fill="none" stroke="#64748b" stroke-opacity="0.30" stroke-width="1.2"/><ellipse cx="-4.6" cy="-19.8" rx="4.2" ry="2.4" fill="#ffffff" opacity="0.88" transform="rotate(-20 -4.6 -19.8)"/></g><rect x="-13.1" y="-15.9" width="26.2" height="2.8" rx="1.4" fill="url(#hb_mcRg)" stroke="#475569" stroke-opacity="0.28" stroke-width="0.6"/><path d="M-7.1 -2.8 L7.1 -2.8 L4.6 22.8 C4.4 24.8 2.8 26 0 26 C-2.8 26 -4.4 24.8 -4.6 22.8 Z" fill="url(#hb_mcBd)"/><path d="M-4.7 -1.5 L-2.1 -1.5 L-1.2 23.2 L-3.1 23.2 Z" fill="#ffffff" opacity="0.30"/><rect x="-1.7" y="4.8" width="3.4" height="6.8" rx="1.7" fill="#bae6fd"/><rect x="-3.4" y="25.2" width="6.8" height="3.2" rx="1.4" fill="url(#hb_mcRg)"/><rect x="-8.0" y="-4.4" width="16.0" height="3.2" rx="1.6" fill="url(#hb_mcRg)" stroke="#475569" stroke-opacity="0.26" stroke-width="0.6"/></g></svg></span>
       <span>Singing</span>
     </div>
-    <span class="life-card-tag">Vocal &amp; Repertoire</span>
+    <span class="life-card-tag">Repertoire · ★ Signature</span>
   </div>
 
-  <p class="life-intro">偏爱华语流行与抒情 R&amp;B（尤其是周杰伦作品），也欢迎点击左下角磨砂播放器收听主页背景音乐《那天下雨了》。日常擅长与常练曲目：</p>
+  <p class="life-intro">偏爱华语流行与抒情 R&amp;B，标星曲目为个人最常唱的代表作，也欢迎点击左下角磨砂播放器收听主页背景音乐《那天下雨了》。</p>
 
   <div class="life-pills">
-    <span class="life-pill is-accent">那天下雨了 · 周杰伦</span>
-    <span class="life-pill">晴天</span>
+    <span class="life-pill">我不配</span>
+    <span class="life-pill is-star">稻香<svg class="song-star" width="11" height="11" viewBox="0 0 24 24" fill="#d98818" aria-hidden="true"><polygon points="12,2.4 14.9,8.3 21.4,9.2 16.7,13.8 17.8,20.3 12,17.2 6.2,20.3 7.3,13.8 2.6,9.2 9.1,8.3"/></svg></span>
+    <span class="life-pill is-star">晴天<svg class="song-star" width="11" height="11" viewBox="0 0 24 24" fill="#d98818" aria-hidden="true"><polygon points="12,2.4 14.9,8.3 21.4,9.2 16.7,13.8 17.8,20.3 12,17.2 6.2,20.3 7.3,13.8 2.6,9.2 9.1,8.3"/></svg></span>
     <span class="life-pill">搁浅</span>
-    <span class="life-pill">珊瑚海</span>
+    <span class="life-pill">告白气球</span>
     <span class="life-pill">最长的电影</span>
-    <!-- 如需增删擅长曲目，直接修改或新增 <span class="life-pill">歌名</span> 即可 -->
+    <span class="life-pill">我落泪情绪零碎</span>
+    <span class="life-pill">一路向北</span>
+    <span class="life-pill">我是如此相信</span>
+    <span class="life-pill">说好不哭</span>
+    <span class="life-pill">退后</span>
+    <span class="life-pill is-star">七里香<svg class="song-star" width="11" height="11" viewBox="0 0 24 24" fill="#d98818" aria-hidden="true"><polygon points="12,2.4 14.9,8.3 21.4,9.2 16.7,13.8 17.8,20.3 12,17.2 6.2,20.3 7.3,13.8 2.6,9.2 9.1,8.3"/></svg></span>
+    <span class="life-pill">明明就</span>
+    <span class="life-pill">爱的飞行日记</span>
+    <span class="life-pill">不爱我就拉倒</span>
+    <span class="life-pill">回到过去</span>
+    <span class="life-pill">说好的幸福呢</span>
+    <span class="life-pill">江南</span>
+    <span class="life-pill is-star">当你<svg class="song-star" width="11" height="11" viewBox="0 0 24 24" fill="#d98818" aria-hidden="true"><polygon points="12,2.4 14.9,8.3 21.4,9.2 16.7,13.8 17.8,20.3 12,17.2 6.2,20.3 7.3,13.8 2.6,9.2 9.1,8.3"/></svg></span>
+    <span class="life-pill">可惜没有如果</span>
+    <span class="life-pill">普通朋友</span>
+    <span class="life-pill is-star">找自己<svg class="song-star" width="11" height="11" viewBox="0 0 24 24" fill="#d98818" aria-hidden="true"><polygon points="12,2.4 14.9,8.3 21.4,9.2 16.7,13.8 17.8,20.3 12,17.2 6.2,20.3 7.3,13.8 2.6,9.2 9.1,8.3"/></svg></span>
+    <span class="life-pill is-star">天天<svg class="song-star" width="11" height="11" viewBox="0 0 24 24" fill="#d98818" aria-hidden="true"><polygon points="12,2.4 14.9,8.3 21.4,9.2 16.7,13.8 17.8,20.3 12,17.2 6.2,20.3 7.3,13.8 2.6,9.2 9.1,8.3"/></svg></span>
+    <span class="life-pill">小镇姑娘</span>
+    <span class="life-pill">爱我还是他</span>
+    <span class="life-pill">淘汰</span>
+    <span class="life-pill">改变自己</span>
+    <span class="life-pill">爱错</span>
+    <span class="life-pill">我们的歌</span>
+    <span class="life-pill">心跳</span>
+    <span class="life-pill">红玫瑰</span>
+    <span class="life-pill">孤独患者</span>
+    <span class="life-pill">十年</span>
+    <span class="life-pill">K歌之王</span>
+    <span class="life-pill">总有一天你会出现在我身边</span>
+    <span class="life-pill">平凡之路</span>
+    <span class="life-pill">老男孩</span>
+    <span class="life-pill">理想三旬</span>
+    <span class="life-pill">我会等</span>
+    <span class="life-pill">说谎</span>
+    <span class="life-pill">小孩</span>
+    <span class="life-pill">主角</span>
+    <span class="life-pill">成都</span>
+    <!-- 如需增删曲目，直接复制或修改 <span class="life-pill">歌名</span> 即可 -->
   </div>
   <!-- 如后续想放演唱会 / 音乐节 / 唱歌现场照片，取消下方注释即可启用同款画廊：
   <div class="life-gallery">
