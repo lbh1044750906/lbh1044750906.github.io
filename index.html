@@ -73,12 +73,61 @@
                 <li><i class="bi bi-geo-alt" aria-hidden="true"></i>Beijing, China</li>
             </ul>
 
-            <nav class="sidebar-nav" aria-label="Sections">
-                <a href="#about">About</a>
-                <a href="#news">News</a>
-                <a href="#publications">Publications</a>
-                <a href="#awards">Awards</a>
-            </nav>
+            <!-- Matte Frosted-Glass Control Center Music Player (Scheme 2) -->
+            <div class="music-player" id="music-player" role="region" aria-label="Background music player">
+                <audio id="bgm-audio" preload="metadata" loop></audio>
+
+                <div class="mp-top">
+                    <div class="mp-cover">
+                        <img id="mp-cover-img" src="static/assets/img/music-cover.jpg" alt="Children of the Sun">
+                    </div>
+                    <div class="mp-meta">
+                        <div class="mp-title-row">
+                            <div class="mp-title" id="mp-title" data-config="music-title">那天下雨了</div>
+                            <span class="mp-waves" aria-hidden="true">
+                                <i></i><i></i><i></i>
+                            </span>
+                        </div>
+                        <div class="mp-artist" id="mp-artist" data-config="music-artist">周杰伦</div>
+                        <div class="mp-album" id="mp-album" data-config="music-album">Children of the Sun</div>
+                    </div>
+                </div>
+
+                <div class="mp-progress-wrap">
+                    <div class="mp-progress-hit" id="mp-progress-hit" role="slider" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                        <div class="mp-progress-track">
+                            <div class="mp-progress-fill" id="mp-progress-fill"></div>
+                        </div>
+                    </div>
+                    <div class="mp-times">
+                        <span id="mp-current">00:00</span>
+                        <span id="mp-duration">03:43</span>
+                    </div>
+                </div>
+
+                <div class="mp-controls">
+                    <button type="button" class="mp-vol-btn" id="mp-mute-btn" aria-label="Toggle mute">
+                        <svg class="mp-ico-vol" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path class="mp-vol-arc" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            <line class="mp-vol-mute" x1="22" y1="9" x2="16" y2="15"></line>
+                            <line class="mp-vol-mute" x1="16" y1="9" x2="22" y2="15"></line>
+                        </svg>
+                        <span id="mp-vol-label">35%</span>
+                    </button>
+
+                    <button type="button" class="mp-toggle-btn" id="mp-toggle-btn" aria-label="Play or pause music">
+                        <svg class="mp-ico-play" width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                            <polygon points="2.5,1.4 10.6,6 2.5,10.6"></polygon>
+                        </svg>
+                        <svg class="mp-ico-pause" width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                            <rect x="2" y="1.5" width="3" height="9" rx="1"></rect>
+                            <rect x="7" y="1.5" width="3" height="9" rx="1"></rect>
+                        </svg>
+                        <span id="mp-toggle-label">Play</span>
+                    </button>
+                </div>
+            </div>
         </aside>
 
         <!-- ============ MAIN CONTENT ============ -->
