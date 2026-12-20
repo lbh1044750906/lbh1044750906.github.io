@@ -50,6 +50,7 @@
                 <a href="#news">News</a>
                 <a href="#publications">Publications</a>
                 <a href="#awards">Awards</a>
+                <a href="#beyond">Life</a>
             </div>
         </div>
     </nav>
@@ -75,7 +76,7 @@
 
             <!-- Matte Frosted-Glass Control Center Music Player (Scheme 2) -->
             <div class="music-player" id="music-player" role="region" aria-label="Background music player">
-                <audio id="bgm-audio" preload="metadata" loop></audio>
+                <audio id="bgm-audio" src="static/assets/audio/bgm.mp3" preload="auto" autoplay loop playsinline></audio>
 
                 <div class="mp-top">
                     <div class="mp-cover">
@@ -285,6 +286,51 @@
                 <div class="main-body" id="awards-md"></div>
             </section>
 
+            <section id="beyond" class="content-section">
+                <h2 class="section-title">
+                    <svg class="section-ico" width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="byHalo" cx="0.5" cy="0.46" r="0.5">
+                                <stop offset="0" stop-color="#e0f2fe" stop-opacity="0.96"/>
+                                <stop offset="0.76" stop-color="#bae6fd" stop-opacity="0.52"/>
+                                <stop offset="1" stop-color="#bae6fd" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="byBal" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+                                <stop offset="0" stop-color="#ff8e8e"/>
+                                <stop offset="0.48" stop-color="#f25c66"/>
+                                <stop offset="1" stop-color="#be2e49"/>
+                            </linearGradient>
+                            <linearGradient id="byStr" x1="0.2" y1="0" x2="0.8" y2="1">
+                                <stop offset="0" stop-color="#fff7ed"/>
+                                <stop offset="1" stop-color="#fed7aa"/>
+                            </linearGradient>
+                            <linearGradient id="byBsk" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#d9822b"/>
+                                <stop offset="1" stop-color="#92400e"/>
+                            </linearGradient>
+                            <clipPath id="byClip">
+                                <path d="M31 8 C19.5 8 12.5 16.2 12.5 26 C12.5 35.8 22.8 43 26.2 46.2 H35.8 C39.2 43 49.5 35.8 49.5 26 C49.5 16.2 42.5 8 31 8 Z"/>
+                            </clipPath>
+                        </defs>
+                        <circle cx="32" cy="32" r="26.5" fill="url(#byHalo)"/>
+                        <circle cx="32" cy="32" r="24.5" fill="none" stroke="#bae6fd" stroke-opacity="0.6" stroke-width="1.2"/>
+                        <line x1="27.2" y1="45.8" x2="28" y2="51.2" stroke="#92400e" stroke-width="1.5"/>
+                        <line x1="34.8" y1="45.8" x2="34" y2="51.2" stroke="#92400e" stroke-width="1.5"/>
+                        <rect x="26.2" y="50.5" width="9.6" height="6.8" rx="2.4" fill="url(#byBsk)"/>
+                        <rect x="25.2" y="49.8" width="11.6" height="2.2" rx="1.1" fill="#f59e0b"/>
+                        <g clip-path="url(#byClip)">
+                            <rect x="11" y="7" width="40" height="41" fill="url(#byBal)"/>
+                            <path d="M31 7 C24.5 14 23.5 31 27.8 47 H34.2 C38.5 31 37.5 14 31 7 Z" fill="url(#byStr)" fill-opacity="0.92"/>
+                            <path d="M12 24.5 Q31 28.5 50 24.5" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.8"/>
+                            <ellipse cx="22.5" cy="18" rx="4.2" ry="7.2" fill="#ffffff" fill-opacity="0.34" transform="rotate(14 22.5 18)"/>
+                        </g>
+                        <path d="M31 8 C19.5 8 12.5 16.2 12.5 26 C12.5 35.8 22.8 43 26.2 46.2 H35.8 C39.2 43 49.5 35.8 49.5 26 C49.5 16.2 42.5 8 31 8 Z" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2"/>
+                        <path d="M38.5 47.5 H53.2 C55.6 47.5 57.4 45.7 57.4 43.4 C57.4 41.3 55.9 39.6 53.9 39.3 C53.2 36.7 50.8 34.8 48 34.8 C44.8 34.8 42.1 37.2 41.8 40.3 C39.8 40.5 38.2 42.1 38.2 44.1 C38.2 46 39.7 47.5 41.5 47.5 Z" fill="#ffffff" fill-opacity="0.95" stroke="#bae6fd" stroke-width="1"/>
+                    </svg><span>Beyond Research</span>
+                </h2>
+                <div class="main-body" id="hobbies-md"></div>
+            </section>
+
             <footer class="site-footer">
                 <p data-config="copyright-text">&copy; Bohao Li 2025–2029. All Rights Reserved.</p>
                 <p>
@@ -294,6 +340,15 @@
                 </p>
             </footer>
         </main>
+    </div>
+
+    <!-- Matte Frosted-Glass Photo Lightbox -->
+    <div class="photo-lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Photo preview">
+        <div class="photo-lightbox-panel">
+            <button type="button" class="photo-lightbox-close" id="photo-lightbox-close" aria-label="Close preview">&times;</button>
+            <img class="photo-lightbox-img" id="photo-lightbox-img" src="" alt="">
+            <div class="photo-lightbox-cap" id="photo-lightbox-cap"></div>
+        </div>
     </div>
 </body>
 

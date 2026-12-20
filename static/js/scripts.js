@@ -1,11 +1,11 @@
 // =====================================================
 //  Bohao Li — Academic Homepage
-//  Loads YAML config, Markdown sections, and BGM player.
+//  Loads YAML config, Markdown sections, BGM & Lightbox.
 // =====================================================
 
 const CONTENT_DIR = 'contents/';
 const CONFIG_FILE = 'config.yml';
-const SECTION_NAMES = ['home', 'news', 'publications', 'awards'];
+const SECTION_NAMES = ['home', 'news', 'publications', 'awards', 'hobbies'];
 
 
 function formatAudioTime(sec) {
@@ -16,7 +16,7 @@ function formatAudioTime(sec) {
 }
 
 
-function initMusicPlayer(cfg) {
+function initMusicPlayer() {
     const player = document.getElementById('music-player');
     const audio = document.getElementById('bgm-audio');
     const coverImg = document.getElementById('mp-cover-img');
@@ -30,25 +30,19 @@ function initMusicPlayer(cfg) {
     const curEl = document.getElementById('mp-current');
     const durEl = document.getElementById('mp-duration');
 
-    if (!player || !audio) return;
+    if (!player || !audio) {
+        return { applyConfig: function () {} };
+    }
 
-    const src = (cfg && cfg['music-src']) ? cfg['music-src'] : 'static/assets/audio/bgm.mp3';
-    const rawVol = cfg && cfg['music-volume'] !== undefined ? Number(cfg['music-volume']) : 0.35;
-    const targetVolume = Number.isFinite(rawVol) ? Math.min(1, Math.max(0.05, rawVol)) : 0.35;
-
+    let currentSrc = audio.getAttribute('src') || 'static/assets/audio/bgm.mp3';
+    let targetVolume = 0.35;
     let userPaused = false;
     let audioMissing = false;
     let fadeRaf = null;
     let unlockBound = false;
 
-    if (coverImg && cfg && cfg['music-cover']) {
-        coverImg.src = cfg['music-cover'];
-    }
-    if (coverImg && cfg && cfg['music-album']) {
-        coverImg.alt = cfg['music-album'];
-    }
+    const UNLOCK_EVENTS = ['pointerdown', 'mousedown', 'click', 'touchstart', 'keydown'];
 
-    audio.src = src;
     audio.volume = targetVolume;
 
     function updateVolumeUI() {
@@ -60,6 +54,9 @@ function initMusicPlayer(cfg) {
 
     function updatePlayUI(playing, customStatus) {
         player.classList.toggle('is-playing', playing);
+        if (playing) {
+            player.classList.remove('is-awaiting-unlock');
+        }
         if (toggleLabel) toggleLabel.textContent = playing ? 'Pause' : 'Play';
         if (statusEl) {
             if (customStatus) {
@@ -76,12 +73,13 @@ function initMusicPlayer(cfg) {
             audio.volume = targetVolume;
             return;
         }
-        const duration = 850;
+        const duration = 500;
         const start = performance.now();
-        audio.volume = 0.01;
+        const startVol = Math.min(0.06, targetVolume);
+        audio.volume = startVol;
         function step(now) {
             const p = Math.min(1, (now - start) / duration);
-            audio.volume = 0.01 + (targetVolume - 0.01) * p;
+            audio.volume = startVol + (targetVolume - startVol) * p;
             if (p < 1 && !audio.paused && !audio.muted) {
                 fadeRaf = requestAnimationFrame(step);
             } else {
@@ -95,14 +93,17 @@ function initMusicPlayer(cfg) {
     function unbindUnlock() {
         if (!unlockBound) return;
         unlockBound = false;
-        document.removeEventListener('pointerdown', handleFirstInteraction, true);
-        document.removeEventListener('keydown', handleFirstInteraction, true);
+        UNLOCK_EVENTS.forEach((evt) => {
+            document.removeEventListener(evt, handleFirstInteraction, true);
+        });
     }
 
     function handleFirstInteraction(ev) {
-        unbindUnlock();
-        if (userPaused || audioMissing || !audio.paused) return;
-        // If user clicked directly on the play/pause button, let its click handler run once
+        if (userPaused || audioMissing || !audio.paused) {
+            unbindUnlock();
+            return;
+        }
+        // Let direct clicks on the Play/Pause button go through its own handler cleanly
         if (toggleBtn && toggleBtn.contains(ev.target)) return;
         tryPlay(true);
     }
@@ -110,12 +111,18 @@ function initMusicPlayer(cfg) {
     function bindUnlock() {
         if (unlockBound || userPaused || audioMissing) return;
         unlockBound = true;
-        document.addEventListener('pointerdown', handleFirstInteraction, true);
-        document.addEventListener('keydown', handleFirstInteraction, true);
+        UNLOCK_EVENTS.forEach((evt) => {
+            document.addEventListener(evt, handleFirstInteraction, true);
+        });
     }
 
     function tryPlay(withFade) {
-        if (audioMissing) return;
+        if (audioMissing || userPaused) return;
+        if (!audio.paused) {
+            unbindUnlock();
+            updatePlayUI(true);
+            return;
+        }
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.then === 'function') {
             playPromise
@@ -125,19 +132,29 @@ function initMusicPlayer(cfg) {
                     updatePlayUI(true);
                 })
                 .catch(() => {
-                    if (audioMissing) return;
+                    if (audioMissing || userPaused) return;
+                    player.classList.add('is-awaiting-unlock');
                     updatePlayUI(false, 'Tap to play');
                     bindUnlock();
                 });
         } else {
+            unbindUnlock();
             updatePlayUI(true);
         }
     }
 
-    /* ---- Audio events ---- */
+    /* ---- Audio lifecycle & multi-hook autoplay on open / refresh ---- */
     audio.addEventListener('loadedmetadata', () => {
         audioMissing = false;
-        if (durEl) durEl.textContent = formatAudioTime(audio.duration);
+        if (durEl && Number.isFinite(audio.duration)) {
+            durEl.textContent = formatAudioTime(audio.duration);
+        }
+    });
+
+    audio.addEventListener('canplay', () => {
+        if (!userPaused && audio.paused) {
+            tryPlay(true);
+        }
     });
 
     audio.addEventListener('timeupdate', () => {
@@ -148,7 +165,11 @@ function initMusicPlayer(cfg) {
         if (curEl) curEl.textContent = formatAudioTime(audio.currentTime);
     });
 
-    audio.addEventListener('play', () => updatePlayUI(true));
+    audio.addEventListener('play', () => {
+        unbindUnlock();
+        updatePlayUI(true);
+    });
+
     audio.addEventListener('pause', () => {
         if (!audioMissing) updatePlayUI(false);
     });
@@ -156,8 +177,20 @@ function initMusicPlayer(cfg) {
     audio.addEventListener('error', () => {
         audioMissing = true;
         unbindUnlock();
+        player.classList.remove('is-awaiting-unlock');
         updatePlayUI(false, 'Add bgm.mp3');
     });
+
+    // Retry autoplay on full page load, BFCache restore, and WeChat mobile WebView ready
+    window.addEventListener('load', () => {
+        if (!userPaused && audio.paused) tryPlay(true);
+    });
+    window.addEventListener('pageshow', () => {
+        if (!userPaused && audio.paused) tryPlay(true);
+    });
+    document.addEventListener('WeixinJSBridgeReady', () => {
+        if (!userPaused && audio.paused) tryPlay(true);
+    }, false);
 
     /* ---- User controls ---- */
     if (toggleBtn) {
@@ -169,6 +202,7 @@ function initMusicPlayer(cfg) {
             } else {
                 userPaused = true;
                 unbindUnlock();
+                player.classList.remove('is-awaiting-unlock');
                 if (fadeRaf) cancelAnimationFrame(fadeRaf);
                 audio.pause();
                 updatePlayUI(false);
@@ -203,11 +237,92 @@ function initMusicPlayer(cfg) {
     }
 
     updateVolumeUI();
-    tryPlay(true);
+    // Kick off autoplay immediately without waiting for async config.yml fetch
+    if (!audio.paused) {
+        updatePlayUI(true);
+    } else {
+        tryPlay(true);
+    }
+
+    return {
+        applyConfig: function (cfg) {
+            if (!cfg) return;
+            if (coverImg && cfg['music-cover']) {
+                coverImg.src = cfg['music-cover'];
+            }
+            if (coverImg && cfg['music-album']) {
+                coverImg.alt = cfg['music-album'];
+            }
+            if (cfg['music-volume'] !== undefined) {
+                const rawVol = Number(cfg['music-volume']);
+                if (Number.isFinite(rawVol)) {
+                    targetVolume = Math.min(1, Math.max(0.05, rawVol));
+                    if (!fadeRaf && !audio.muted) {
+                        audio.volume = targetVolume;
+                    }
+                    updateVolumeUI();
+                }
+            }
+            if (cfg['music-src'] && cfg['music-src'] !== currentSrc) {
+                currentSrc = cfg['music-src'];
+                audioMissing = false;
+                audio.src = currentSrc;
+                if (!userPaused) tryPlay(true);
+            }
+        }
+    };
+}
+
+
+function initLightbox() {
+    const lightbox = document.getElementById('photo-lightbox');
+    const imgEl = document.getElementById('photo-lightbox-img');
+    const capEl = document.getElementById('photo-lightbox-cap');
+    const closeBtn = document.getElementById('photo-lightbox-close');
+    if (!lightbox || !imgEl) return;
+
+    function openBox(src, caption) {
+        imgEl.src = src;
+        imgEl.alt = caption || '';
+        if (capEl) {
+            capEl.textContent = caption || '';
+            capEl.style.display = caption ? 'block' : 'none';
+        }
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeBox() {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    document.addEventListener('click', (e) => {
+        const fig = e.target.closest('.life-photo');
+        if (fig) {
+            const pic = fig.querySelector('img');
+            if (pic && pic.getAttribute('src')) {
+                const cap = fig.getAttribute('data-caption') || (fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent : pic.alt);
+                openBox(pic.src, cap);
+            }
+            return;
+        }
+        if (e.target === lightbox || (closeBtn && closeBtn.contains(e.target))) {
+            closeBox();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+            closeBox();
+        }
+    });
 }
 
 
 window.addEventListener('DOMContentLoaded', () => {
+    initLightbox();
+    const musicCtrl = initMusicPlayer();
 
     /* ---- Load YAML config ---- */
     fetch(CONTENT_DIR + CONFIG_FILE)
@@ -228,11 +343,10 @@ window.addEventListener('DOMContentLoaded', () => {
                     document.title = value;
                 }
             });
-            initMusicPlayer(yml);
+            musicCtrl.applyConfig(yml);
         })
         .catch((err) => {
             console.error('config.yml load failed:', err);
-            initMusicPlayer({});
         });
 
 
