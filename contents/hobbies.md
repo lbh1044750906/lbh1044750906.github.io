@@ -104,7 +104,7 @@
     <span class="life-card-tag">Repertoire · ★ Signature</span>
   </div>
 
-  <p class="life-intro">偏爱华语流行与抒情 R&amp;B，标星曲目为个人最常唱的代表作，也欢迎点击左下角磨砂播放器收听主页背景音乐《那天下雨了》。</p>
+  <p class="life-intro">偏爱华语流行与抒情 R&amp;B，标星曲目为个人最熟练、常唱的代表作，也欢迎点击左下角磨砂播放器收听主页背景音乐《那天下雨了》。</p>
 
   <div class="life-pills">
     <span class="life-pill">我不配</span>
@@ -115,13 +115,13 @@
     <span class="life-pill">最长的电影</span>
     <span class="life-pill">我落泪情绪零碎</span>
     <span class="life-pill">一路向北</span>
-    <span class="life-pill">我是如此相信</span>
+    <span class="life-pill is-star">我是如此相信<svg class="song-star" width="11" height="11" viewBox="0 0 24 24" fill="#d98818" aria-hidden="true"><polygon points="12,2.4 14.9,8.3 21.4,9.2 16.7,13.8 17.8,20.3 12,17.2 6.2,20.3 7.3,13.8 2.6,9.2 9.1,8.3"/></svg></span>
     <span class="life-pill">说好不哭</span>
     <span class="life-pill">退后</span>
     <span class="life-pill is-star">七里香<svg class="song-star" width="11" height="11" viewBox="0 0 24 24" fill="#d98818" aria-hidden="true"><polygon points="12,2.4 14.9,8.3 21.4,9.2 16.7,13.8 17.8,20.3 12,17.2 6.2,20.3 7.3,13.8 2.6,9.2 9.1,8.3"/></svg></span>
     <span class="life-pill">明明就</span>
     <span class="life-pill">爱的飞行日记</span>
-    <span class="life-pill">不爱我就拉倒</span>
+    <span class="life-pill is-star">不爱我就拉倒<svg class="song-star" width="11" height="11" viewBox="0 0 24 24" fill="#d98818" aria-hidden="true"><polygon points="12,2.4 14.9,8.3 21.4,9.2 16.7,13.8 17.8,20.3 12,17.2 6.2,20.3 7.3,13.8 2.6,9.2 9.1,8.3"/></svg></span>
     <span class="life-pill">回到过去</span>
     <span class="life-pill">说好的幸福呢</span>
     <span class="life-pill">江南</span>
@@ -134,21 +134,21 @@
     <span class="life-pill">爱我还是他</span>
     <span class="life-pill">淘汰</span>
     <span class="life-pill">改变自己</span>
-    <span class="life-pill">爱错</span>
+    <span class="life-pill is-star">爱错<svg class="song-star" width="11" height="11" viewBox="0 0 24 24" fill="#d98818" aria-hidden="true"><polygon points="12,2.4 14.9,8.3 21.4,9.2 16.7,13.8 17.8,20.3 12,17.2 6.2,20.3 7.3,13.8 2.6,9.2 9.1,8.3"/></svg></span>
     <span class="life-pill">我们的歌</span>
     <span class="life-pill">心跳</span>
     <span class="life-pill">红玫瑰</span>
     <span class="life-pill">孤独患者</span>
     <span class="life-pill">十年</span>
     <span class="life-pill">K歌之王</span>
-    <span class="life-pill">总有一天你会出现在我身边</span>
+    <span class="life-pill is-star">总有一天你会出现在我身边<svg class="song-star" width="11" height="11" viewBox="0 0 24 24" fill="#d98818" aria-hidden="true"><polygon points="12,2.4 14.9,8.3 21.4,9.2 16.7,13.8 17.8,20.3 12,17.2 6.2,20.3 7.3,13.8 2.6,9.2 9.1,8.3"/></svg></span>
     <span class="life-pill">平凡之路</span>
-    <span class="life-pill">老男孩</span>
+    <span class="life-pill is-star">老男孩<svg class="song-star" width="11" height="11" viewBox="0 0 24 24" fill="#d98818" aria-hidden="true"><polygon points="12,2.4 14.9,8.3 21.4,9.2 16.7,13.8 17.8,20.3 12,17.2 6.2,20.3 7.3,13.8 2.6,9.2 9.1,8.3"/></svg></span>
     <span class="life-pill">理想三旬</span>
     <span class="life-pill">我会等</span>
-    <span class="life-pill">说谎</span>
+    <span class="life-pill is-star">说谎<svg class="song-star" width="11" height="11" viewBox="0 0 24 24" fill="#d98818" aria-hidden="true"><polygon points="12,2.4 14.9,8.3 21.4,9.2 16.7,13.8 17.8,20.3 12,17.2 6.2,20.3 7.3,13.8 2.6,9.2 9.1,8.3"/></svg></span>
     <span class="life-pill">小孩</span>
-    <span class="life-pill">主角</span>
+    <span class="life-pill is-star">主角<svg class="song-star" width="11" height="11" viewBox="0 0 24 24" fill="#d98818" aria-hidden="true"><polygon points="12,2.4 14.9,8.3 21.4,9.2 16.7,13.8 17.8,20.3 12,17.2 6.2,20.3 7.3,13.8 2.6,9.2 9.1,8.3"/></svg></span>
     <span class="life-pill">成都</span>
     <!-- 如需增删曲目，直接复制或修改 <span class="life-pill">歌名</span> 即可 -->
   </div>
