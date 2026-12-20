@@ -90,6 +90,14 @@ body {
     white-space: nowrap;
 }
 
+.brand-avatar-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
 .brand-avatar {
     width: 30px;
     height: 30px;
@@ -104,18 +112,102 @@ body {
     box-shadow:
         0 0 0 1px rgba(30, 58, 95, 0.14),
         0 3px 8px -2px rgba(15, 23, 42, 0.22);
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transition: transform 0.24s cubic-bezier(0.22, 1.32, 0.36, 1),
         box-shadow 0.22s ease;
 }
 
-.top-nav-brand:hover .brand-avatar {
-    transform: scale(1.06);
+/* Shared Pure-Circular Matte Frosted-Glass Loupe Popover (Brand Avatar & Edu Badges) */
+.icon-loupe-pop {
+    position: absolute;
+    left: 50%;
+    width: 84px;
+    height: 84px;
+    padding: 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(247, 248, 250, 0.86);
+    background-image:
+        var(--frost-grain),
+        -webkit-linear-gradient(315deg, rgba(255, 255, 255, 0.72) 0%, rgba(244, 246, 249, 0.48) 55%, rgba(236, 239, 244, 0.56) 100%);
+    background-image:
+        var(--frost-grain),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(244, 246, 249, 0.48) 55%, rgba(236, 239, 244, 0.56) 100%);
+    backdrop-filter: saturate(160%) blur(22px);
+    -webkit-backdrop-filter: saturate(160%) blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.96);
     -webkit-box-shadow:
-        0 0 0 1px rgba(30, 58, 95, 0.22),
-        0 5px 12px -2px rgba(15, 23, 42, 0.26);
+        0 0 0 1px rgba(15, 23, 42, 0.075),
+        inset 0 2px 4px rgba(255, 255, 255, 0.98),
+        inset 2px 0 4px rgba(255, 255, 255, 0.76),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.048),
+        0 6px 14px -3px rgba(15, 23, 42, 0.08),
+        0 16px 32px -10px rgba(15, 23, 42, 0.20);
     box-shadow:
-        0 0 0 1px rgba(30, 58, 95, 0.22),
-        0 5px 12px -2px rgba(15, 23, 42, 0.26);
+        0 0 0 1px rgba(15, 23, 42, 0.075),
+        inset 0 2px 4px rgba(255, 255, 255, 0.98),
+        inset 2px 0 4px rgba(255, 255, 255, 0.76),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.048),
+        0 6px 14px -3px rgba(15, 23, 42, 0.08),
+        0 16px 32px -10px rgba(15, 23, 42, 0.20);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 1200;
+    transition:
+        opacity 0.2s ease,
+        transform 0.28s cubic-bezier(0.22, 1.28, 0.36, 1),
+        visibility 0.2s ease;
+    will-change: transform, opacity;
+}
+
+.icon-loupe-pop img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    -webkit-box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.055),
+        0 3px 10px -2px rgba(15, 23, 42, 0.12);
+    box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.055),
+        0 3px 10px -2px rgba(15, 23, 42, 0.12);
+}
+
+.icon-loupe-pop--down {
+    top: calc(100% + 12px);
+    transform: translate(-50%, -6px) scale(0.76);
+    transform-origin: top center;
+}
+
+.icon-loupe-pop--up {
+    bottom: calc(100% + 10px);
+    width: 82px;
+    height: 82px;
+    transform: translate(-50%, 6px) scale(0.76);
+    transform-origin: bottom center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .brand-avatar-wrap:hover .brand-avatar {
+        transform: scale(1.08);
+        -webkit-box-shadow:
+            0 0 0 1px rgba(30, 58, 95, 0.22),
+            0 5px 12px -2px rgba(15, 23, 42, 0.26);
+        box-shadow:
+            0 0 0 1px rgba(30, 58, 95, 0.22),
+            0 5px 12px -2px rgba(15, 23, 42, 0.26);
+    }
+
+    .brand-avatar-wrap:hover .icon-loupe-pop--down {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0) scale(1);
+    }
 }
 
 .brand-name {
@@ -539,18 +631,46 @@ body {
     color: var(--text-mute);
 }
 
-/* Circular university emblem badges in Education */
+/* Circular university emblem badges in Education + circular frosted loupe */
+.edu-badge-wrap {
+    position: relative;
+    display: inline-block;
+    vertical-align: -0.26em;
+    margin-right: 7px;
+    line-height: 0;
+    cursor: zoom-in;
+}
+
 .edu-badge {
     width: 1.32em;
     height: 1.32em;
+    display: block;
     border-radius: 50%;
     object-fit: cover;
-    vertical-align: -0.26em;
-    margin-right: 7px;
     background: #ffffff;
     border: 1px solid rgba(30, 58, 95, 0.12);
     -webkit-box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    transition: transform 0.24s cubic-bezier(0.22, 1.32, 0.36, 1),
+        box-shadow 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .edu-badge-wrap:hover .edu-badge {
+        transform: scale(1.12);
+        -webkit-box-shadow:
+            0 0 0 1.5px rgba(30, 58, 95, 0.18),
+            0 4px 10px -2px rgba(15, 23, 42, 0.16);
+        box-shadow:
+            0 0 0 1.5px rgba(30, 58, 95, 0.18),
+            0 4px 10px -2px rgba(15, 23, 42, 0.16);
+    }
+
+    .edu-badge-wrap:hover .icon-loupe-pop--up {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0) scale(1);
+    }
 }
 
 /* ============================================================
@@ -789,11 +909,36 @@ body {
 
 /* ---------- Hobby icons (colorful, in About) ---------- */
 .hobby-ico {
+    display: inline-block;
+    position: relative;
     margin-right: 4px;
     font-size: 1em;
     vertical-align: -0.22em;
+    transform-origin: center center;
     -webkit-filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.08));
     filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.08));
+    transition:
+        transform 0.28s cubic-bezier(0.22, 1.38, 0.36, 1),
+        filter 0.22s ease;
+    will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hobby-ico:hover {
+        z-index: 5;
+        transform: translateY(-1.5px) scale(1.42);
+        -webkit-filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.18));
+        filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.18));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .icon-loupe-pop,
+    .brand-avatar,
+    .edu-badge,
+    .hobby-ico {
+        transition: opacity 0.15s ease !important;
+    }
 }
 
 .ico-snooker {

@@ -8,9 +8,9 @@ Privacy compliance checking, Mobile privacy and security, and AI & LLM safety.
 
 ### Education
 
-- <img class="edu-badge" src="static/assets/img/badge-cas.png" alt="UCAS / CAS">**UCAS / IIE, CAS** — Ph.D. in Cyberspace Security (Full-time), 2024 – Present
+- <span class="edu-badge-wrap"><img class="edu-badge" src="static/assets/img/badge-cas.png" alt="UCAS / CAS"><span class="icon-loupe-pop icon-loupe-pop--up" aria-hidden="true"><img src="static/assets/img/badge-cas.png" alt=""></span></span>**UCAS / IIE, CAS** — Ph.D. in Cyberspace Security (Full-time), 2024 – Present
   - Advisor: Prof. Ben Niu
-- <img class="edu-badge" src="static/assets/img/badge-cug.png" alt="CUG">**CUG, Wuhan** — B.E. in Information Security, 2020 – 2024
+- <span class="edu-badge-wrap"><img class="edu-badge" src="static/assets/img/badge-cug.png" alt="CUG"><span class="icon-loupe-pop icon-loupe-pop--up" aria-hidden="true"><img src="static/assets/img/badge-cug.png" alt=""></span></span>**CUG, Wuhan** — B.E. in Information Security, 2020 – 2024
   - Advisors: Prof. Wei Ren & Associate Prof. Liping Zhang
 
 ### Contact
