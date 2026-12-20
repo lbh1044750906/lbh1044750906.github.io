@@ -276,46 +276,387 @@ function initMusicPlayer() {
 
 function initLightbox() {
     const lightbox = document.getElementById('photo-lightbox');
-    const imgEl = document.getElementById('photo-lightbox-img');
+    const stage = document.getElementById('lb-stage');
+    const track = document.getElementById('lb-track');
     const capEl = document.getElementById('photo-lightbox-cap');
+    const counterEl = document.getElementById('lb-counter');
+    const thumbsEl = document.getElementById('lb-thumbs');
+    const prevBtn = document.getElementById('lb-prev');
+    const nextBtn = document.getElementById('lb-next');
     const closeBtn = document.getElementById('photo-lightbox-close');
-    if (!lightbox || !imgEl) return;
+    if (!lightbox || !stage || !track) return;
 
-    function openBox(src, caption) {
-        imgEl.src = src;
-        imgEl.alt = caption || '';
-        if (capEl) {
-            capEl.textContent = caption || '';
-            capEl.style.display = caption ? 'block' : 'none';
+    let items = [];
+    let slideEls = [];
+    let thumbEls = [];
+    let activeIndex = 0;
+    let isOpen = false;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragDeltaX = 0;
+    let dragStartTime = 0;
+    let dragLockedAxis = null;
+    let activePointerId = null;
+    let suppressNextClick = false;
+    let wheelCooldown = 0;
+
+    function collectGalleryPhotos() {
+        const figs = Array.from(document.querySelectorAll('.life-photo'));
+        const list = [];
+        figs.forEach((fig) => {
+            const pic = fig.querySelector('img');
+            if (!pic || !pic.getAttribute('src')) return;
+            const figcap = fig.querySelector('figcaption');
+            const cap = fig.getAttribute('data-caption') || (figcap ? figcap.textContent.trim() : '') || pic.alt || '';
+            list.push({
+                el: fig,
+                src: pic.src,
+                alt: pic.alt || cap,
+                caption: cap
+            });
+        });
+        return list;
+    }
+
+    function getMetrics() {
+        const vw = window.innerWidth || 1280;
+        const isMobile = vw <= 720;
+        const cardW = isMobile
+            ? Math.min(460, Math.round(vw * 0.78))
+            : Math.min(720, Math.round(vw * 0.54));
+        const s1 = isMobile ? 0.80 : 0.76;
+        const s2 = isMobile ? 0.62 : 0.58;
+        const gap = isMobile ? 14 : 26;
+        const step1 = cardW * (0.5 + s1 * 0.5) + gap;
+        const step2 = step1 + cardW * (s1 * 0.5 + s2 * 0.5) + gap;
+        const step3 = cardW * s2 + gap;
+        return { cardW, s1, s2, step1, step2, step3 };
+    }
+
+    function computeSlidePose(rel, m) {
+        const absR = Math.abs(rel);
+        const sign = rel < 0 ? -1 : 1;
+        let x, scale, opacity, blur, zIndex;
+
+        if (absR <= 1) {
+            x = sign * absR * m.step1;
+            scale = 1 - (1 - m.s1) * absR;
+            opacity = 1 - 0.34 * absR;
+            blur = 0.6 * absR;
+            zIndex = absR < 0.5 ? 30 : 20;
+        } else if (absR <= 2) {
+            const t = absR - 1;
+            x = sign * (m.step1 + (m.step2 - m.step1) * t);
+            scale = m.s1 - (m.s1 - m.s2) * t;
+            opacity = 0.66 - 0.36 * t;
+            blur = 0.6 + 0.8 * t;
+            zIndex = 12;
+        } else {
+            const t = Math.min(1, absR - 2);
+            x = sign * (m.step2 + (absR - 2) * m.step3);
+            scale = m.s2 - 0.12 * t;
+            opacity = Math.max(0, 0.30 * (1 - t));
+            blur = 1.4;
+            zIndex = 4;
         }
+
+        return { x, scale, opacity, blur, zIndex };
+    }
+
+    function renderSlides(dragOffsetX) {
+        if (!slideEls.length) return;
+        const m = getMetrics();
+        const shift = dragOffsetX ? (-dragOffsetX / m.step1) : 0;
+
+        slideEls.forEach((slide, idx) => {
+            const rel = idx - activeIndex - shift;
+            const pose = computeSlidePose(rel, m);
+            slide.style.width = m.cardW + 'px';
+            slide.style.transform =
+                'translate3d(calc(-50% + ' + pose.x.toFixed(1) + 'px), -50%, 0) scale(' + pose.scale.toFixed(4) + ')';
+            slide.style.opacity = pose.opacity.toFixed(3);
+            slide.style.zIndex = String(pose.zIndex);
+            slide.style.filter = pose.blur > 0.05
+                ? 'brightness(0.94) blur(' + pose.blur.toFixed(2) + 'px)'
+                : 'none';
+
+            const isCenter = idx === activeIndex;
+            const isVisibleSide = !isCenter && Math.abs(idx - activeIndex) <= 2;
+            slide.classList.toggle('is-active', isCenter);
+            slide.classList.toggle('is-side', isVisibleSide);
+            slide.style.pointerEvents = (isCenter || isVisibleSide) ? 'auto' : 'none';
+        });
+    }
+
+    function updateMetaUI() {
+        const cur = items[activeIndex];
+        if (capEl && cur) {
+            capEl.textContent = cur.caption || cur.alt || '';
+            capEl.style.display = (cur.caption || cur.alt) ? 'inline' : 'none';
+        }
+        if (counterEl) {
+            counterEl.textContent = (activeIndex + 1) + ' / ' + items.length;
+        }
+        const multi = items.length > 1;
+        if (prevBtn) {
+            prevBtn.classList.toggle('is-hidden', !multi);
+            prevBtn.disabled = activeIndex <= 0;
+        }
+        if (nextBtn) {
+            nextBtn.classList.toggle('is-hidden', !multi);
+            nextBtn.disabled = activeIndex >= items.length - 1;
+        }
+        if (thumbsEl) {
+            thumbsEl.classList.toggle('is-hidden', !multi);
+        }
+        thumbEls.forEach((btn, idx) => {
+            const active = idx === activeIndex;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active && typeof btn.scrollIntoView === 'function') {
+                btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+        });
+    }
+
+    function goTo(index) {
+        if (!items.length) return;
+        const clamped = Math.max(0, Math.min(items.length - 1, index));
+        activeIndex = clamped;
+        renderSlides(0);
+        updateMetaUI();
+    }
+
+    function buildGalleryDOM() {
+        track.innerHTML = '';
+        if (thumbsEl) thumbsEl.innerHTML = '';
+        slideEls = [];
+        thumbEls = [];
+
+        items.forEach((item, idx) => {
+            const slide = document.createElement('div');
+            slide.className = 'lb-slide';
+            slide.setAttribute('data-index', String(idx));
+
+            const frame = document.createElement('div');
+            frame.className = 'lb-slide-frame';
+
+            const img = document.createElement('img');
+            img.src = item.src;
+            img.alt = item.alt;
+            img.draggable = false;
+
+            frame.appendChild(img);
+            slide.appendChild(frame);
+            track.appendChild(slide);
+            slideEls.push(slide);
+
+            if (thumbsEl) {
+                const tBtn = document.createElement('button');
+                tBtn.type = 'button';
+                tBtn.className = 'lb-thumb';
+                tBtn.setAttribute('role', 'tab');
+                tBtn.setAttribute('aria-label', item.caption || ('Photo ' + (idx + 1)));
+                tBtn.setAttribute('data-index', String(idx));
+                const tImg = document.createElement('img');
+                tImg.src = item.src;
+                tImg.alt = '';
+                tImg.draggable = false;
+                tBtn.appendChild(tImg);
+                thumbsEl.appendChild(tBtn);
+                thumbEls.push(tBtn);
+            }
+        });
+    }
+
+    function openBox(targetFig) {
+        items = collectGalleryPhotos();
+        if (!items.length) return;
+        const foundIdx = items.findIndex((it) => it.el === targetFig);
+        activeIndex = foundIdx >= 0 ? foundIdx : 0;
+
+        buildGalleryDOM();
+        // Position slides instantly without intro sweep, then fade lightbox in
+        stage.classList.add('is-dragging');
+        renderSlides(0);
+        updateMetaUI();
+        void stage.offsetWidth;
+        stage.classList.remove('is-dragging');
+
+        isOpen = true;
+        document.body.classList.add('lb-scroll-lock');
         lightbox.classList.add('is-open');
         lightbox.setAttribute('aria-hidden', 'false');
     }
 
     function closeBox() {
+        if (!isOpen) return;
+        isOpen = false;
+        isDragging = false;
+        stage.classList.remove('is-dragging');
+        document.body.classList.remove('lb-scroll-lock');
         lightbox.classList.remove('is-open');
         lightbox.setAttribute('aria-hidden', 'true');
     }
 
+    /* ---- Pointer drag / swipe interaction on the filmstrip stage ---- */
+    stage.addEventListener('pointerdown', (e) => {
+        if (!isOpen || items.length <= 1) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        if (e.target.closest('.lb-nav')) return;
+
+        isDragging = true;
+        activePointerId = e.pointerId;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        dragDeltaX = 0;
+        dragStartTime = performance.now();
+        dragLockedAxis = null;
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+        if (!isDragging || e.pointerId !== activePointerId) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+
+        if (!dragLockedAxis) {
+            if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+            dragLockedAxis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+            if (dragLockedAxis === 'x') {
+                stage.classList.add('is-dragging');
+                if (typeof stage.setPointerCapture === 'function') {
+                    try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+                }
+            } else {
+                isDragging = false;
+                return;
+            }
+        }
+
+        // Gentle rubber-band resistance at first / last photo
+        let effectiveDx = dx;
+        if ((activeIndex === 0 && dx > 0) || (activeIndex === items.length - 1 && dx < 0)) {
+            effectiveDx = dx * 0.28;
+        }
+        dragDeltaX = effectiveDx;
+        renderSlides(dragDeltaX);
+    });
+
+    function finishDrag(e) {
+        if (!isDragging || (e && e.pointerId !== undefined && e.pointerId !== activePointerId)) return;
+        const wasHorizontal = dragLockedAxis === 'x';
+        isDragging = false;
+        activePointerId = null;
+        dragLockedAxis = null;
+        stage.classList.remove('is-dragging');
+
+        if (!wasHorizontal) return;
+
+        const m = getMetrics();
+        const elapsed = Math.max(1, performance.now() - dragStartTime);
+        const velocity = Math.abs(dragDeltaX) / elapsed;
+        const threshold = m.step1 * 0.16;
+
+        if (Math.abs(dragDeltaX) > 10) {
+            suppressNextClick = true;
+            setTimeout(() => { suppressNextClick = false; }, 120);
+        }
+
+        if ((dragDeltaX < -threshold || (dragDeltaX < -28 && velocity > 0.35)) && activeIndex < items.length - 1) {
+            goTo(activeIndex + 1);
+        } else if ((dragDeltaX > threshold || (dragDeltaX > 28 && velocity > 0.35)) && activeIndex > 0) {
+            goTo(activeIndex - 1);
+        } else {
+            renderSlides(0);
+        }
+        dragDeltaX = 0;
+    }
+
+    stage.addEventListener('pointerup', finishDrag);
+    stage.addEventListener('pointercancel', finishDrag);
+
+    /* ---- Trackpad horizontal swipe / mouse wheel navigation ---- */
+    stage.addEventListener('wheel', (e) => {
+        if (!isOpen || items.length <= 1) return;
+        const dominant = Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (Math.abs(dominant) < 18) return;
+        e.preventDefault();
+        const now = performance.now();
+        if (now < wheelCooldown) return;
+        wheelCooldown = now + 320;
+        if (dominant > 0 && activeIndex < items.length - 1) {
+            goTo(activeIndex + 1);
+        } else if (dominant < 0 && activeIndex > 0) {
+            goTo(activeIndex - 1);
+        }
+    }, { passive: false });
+
+    /* ---- Click handlers (open, side-slide select, arrows, thumbs, backdrop close) ---- */
     document.addEventListener('click', (e) => {
+        if (suppressNextClick) return;
+
         const fig = e.target.closest('.life-photo');
         if (fig) {
-            const pic = fig.querySelector('img');
-            if (pic && pic.getAttribute('src')) {
-                const cap = fig.getAttribute('data-caption') || (fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent : pic.alt);
-                openBox(pic.src, cap);
+            openBox(fig);
+            return;
+        }
+
+        if (!isOpen) return;
+
+        if (closeBtn && closeBtn.contains(e.target)) {
+            closeBox();
+            return;
+        }
+
+        if (prevBtn && prevBtn.contains(e.target)) {
+            goTo(activeIndex - 1);
+            return;
+        }
+
+        if (nextBtn && nextBtn.contains(e.target)) {
+            goTo(activeIndex + 1);
+            return;
+        }
+
+        const thumb = e.target.closest('.lb-thumb');
+        if (thumb && thumbsEl && thumbsEl.contains(thumb)) {
+            const idx = Number(thumb.getAttribute('data-index'));
+            if (Number.isFinite(idx)) goTo(idx);
+            return;
+        }
+
+        const slide = e.target.closest('.lb-slide');
+        if (slide && track.contains(slide)) {
+            const idx = Number(slide.getAttribute('data-index'));
+            if (Number.isFinite(idx) && idx !== activeIndex) {
+                goTo(idx);
             }
             return;
         }
-        if (e.target === lightbox || (closeBtn && closeBtn.contains(e.target))) {
+
+        // Click on empty blurred backdrop closes lightbox
+        if (e.target === lightbox || e.target === stage || e.target === track) {
             closeBox();
         }
     });
 
+    /* ---- Keyboard shortcuts & responsive resize ---- */
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+        if (!isOpen) return;
+        if (e.key === 'Escape') {
             closeBox();
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            goTo(activeIndex - 1);
+        } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            goTo(activeIndex + 1);
         }
+    });
+
+    window.addEventListener('resize', () => {
+        if (isOpen) renderSlides(0);
     });
 }
 
