@@ -1,0 +1,58 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Run every 4 days at 03:00 UTC to prevent Supabase Free tier 7-day pause
+    - cron: '0 3 */4 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ping Supabase get_site_stats (no fake views)
+        run: |
+          python3 - <<'PY'
+          import re
+          import sys
+          import urllib.request
+
+          with open('contents/config.yml', 'r', encoding='utf-8') as f:
+              text = f.read()
+
+          def get_val(key):
+              m = re.search(rf'^\s*{re.escape(key)}\s*:\s*(.+?)\s*$', text, re.M)
+              if not m:
+                  return ''
+              val = m.group(1).strip()
+              if (val.startswith("'") and val.endswith("'")) or (val.startswith('"') and val.endswith('"')):
+                  val = val[1:-1].strip()
+              return val
+
+          url = get_val('supabase-url').rstrip('/')
+          key = get_val('supabase-anon-key')
+
+          if not url or not key:
+              print('Supabase is not configured in contents/config.yml yet; skipping keep-alive ping.')
+              sys.exit(0)
+
+          headers = {
+              'Content-Type': 'application/json',
+              'apikey': key,
+          }
+          if len(key.split('.')) == 3:
+              headers['Authorization'] = f'Bearer {key}'
+
+          req = urllib.request.Request(
+              f'{url}/rest/v1/rpc/get_site_stats',
+              data=b'{}',
+              headers=headers,
+              method='POST',
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              body = resp.read().decode('utf-8')
+              print('Supabase keep-alive OK:', resp.status, body)
+          PY

@@ -567,20 +567,23 @@ body {
     transition: fill 0.18s ease, transform 0.24s cubic-bezier(0.22, 1.45, 0.36, 1);
 }
 
-.sb-like-btn:hover {
+.sb-like-btn:hover:not(:disabled) {
     background: #fff5f6;
     border-color: rgba(226, 85, 107, 0.30);
     color: #d63c56;
 }
 
-.sb-like-btn:active {
+.sb-like-btn:active:not(:disabled) {
     transform: scale(0.95);
 }
 
-.sb-like-btn.is-liked {
+.sb-like-btn.is-liked,
+.sb-like-btn.is-liked:disabled {
     background: #fff5f6;
     border-color: rgba(226, 85, 107, 0.30);
     color: #d63c56;
+    cursor: default;
+    opacity: 1;
 }
 
 .sb-like-btn.is-liked .sb-like-heart {

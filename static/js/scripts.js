@@ -741,19 +741,78 @@ function initSidebarStats(cfg) {
     const likeRow = likeBtn ? likeBtn.closest('.sb-like-row') : null;
     if (!viewsEl && !likeBtn) return;
 
-    const ns = (cfg && cfg['stats-namespace'])
-        ? String(cfg['stats-namespace']).trim()
-        : 'lbh1044750906-github-io';
+    const supabaseUrl = (cfg && cfg['supabase-url'])
+        ? String(cfg['supabase-url']).trim().replace(/\/+$/, '')
+        : '';
+    const supabaseKey = (cfg && cfg['supabase-anon-key'])
+        ? String(cfg['supabase-anon-key']).trim()
+        : '';
     const viewsBase = (cfg && Number.isFinite(Number(cfg['stats-views-base'])))
         ? Number(cfg['stats-views-base']) : 0;
     const likesBase = (cfg && Number.isFinite(Number(cfg['stats-likes-base'])))
         ? Number(cfg['stats-likes-base']) : 0;
 
-    const COUNTER_API = 'https://api.counterapi.dev/v1/' + encodeURIComponent(ns);
+    const LS_DEVICE_KEY = 'bohli_homepage_device_id_v1';
+    const LS_LIKED_KEY = 'bohli_homepage_liked_v2';
+    const LS_VIEWS_CACHE = 'bohli_homepage_views_cache_v2';
+    const LS_LIKES_CACHE = 'bohli_homepage_likes_cache_v2';
+    const COOKIE_DEV_NAME = 'bohli_dev_id';
     const VERCOUNT_URL = 'https://events.vercount.one/api/v2/log';
-    const LS_LIKED_KEY = 'bohli_homepage_liked_v1';
-    const LS_VIEWS_CACHE = 'bohli_homepage_views_cache_v1';
-    const LS_LIKES_CACHE = 'bohli_homepage_likes_cache_v1';
+
+    function readCookie(name) {
+        try {
+            const parts = (document.cookie || '').split(';');
+            for (let i = 0; i < parts.length; i++) {
+                const kv = parts[i].trim();
+                if (kv.indexOf(name + '=') === 0) {
+                    return decodeURIComponent(kv.slice(name.length + 1));
+                }
+            }
+        } catch (_) {}
+        return '';
+    }
+
+    function writeCookie(name, value) {
+        try {
+            document.cookie = name + '=' + encodeURIComponent(value)
+                + '; path=/; max-age=315360000; SameSite=Lax';
+        } catch (_) {}
+    }
+
+    function generateDeviceId() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+            return 'dev-' + window.crypto.randomUUID();
+        }
+        const bytes = new Uint8Array(16);
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+            window.crypto.getRandomValues(bytes);
+        } else {
+            for (let i = 0; i < bytes.length; i++) {
+                bytes[i] = Math.floor(Math.random() * 256);
+            }
+        }
+        let hex = '';
+        for (let i = 0; i < bytes.length; i++) {
+            hex += bytes[i].toString(16).padStart(2, '0');
+        }
+        return 'dev-' + hex;
+    }
+
+    function getOrCreateDeviceId() {
+        let id = '';
+        try { id = localStorage.getItem(LS_DEVICE_KEY) || ''; } catch (_) {}
+        if (!id || id.length < 8) {
+            id = readCookie(COOKIE_DEV_NAME);
+        }
+        if (!id || id.length < 8) {
+            id = generateDeviceId();
+        }
+        try { localStorage.setItem(LS_DEVICE_KEY, id); } catch (_) {}
+        writeCookie(COOKIE_DEV_NAME, id);
+        return id;
+    }
+
+    const deviceId = getOrCreateDeviceId();
 
     let isLiked = false;
     try {
@@ -767,7 +826,7 @@ function initSidebarStats(cfg) {
         const controller = typeof AbortController === 'function' ? new AbortController() : null;
         const opts = Object.assign({}, options || {});
         if (controller) opts.signal = controller.signal;
-        const timer = controller ? setTimeout(() => controller.abort(), timeoutMs || 5500) : null;
+        const timer = controller ? setTimeout(() => controller.abort(), timeoutMs || 7000) : null;
         return fetch(url, opts)
             .then((resp) => {
                 if (timer) clearTimeout(timer);
@@ -780,10 +839,32 @@ function initSidebarStats(cfg) {
             });
     }
 
+    function callSupabaseRpc(fnName, payload) {
+        const headers = {
+            'Content-Type': 'application/json',
+            'apikey': supabaseKey
+        };
+        // Legacy Supabase anon keys are 3-part JWTs; newer sb_publishable_* keys use apikey only
+        if (supabaseKey.split('.').length === 3) {
+            headers['Authorization'] = 'Bearer ' + supabaseKey;
+        }
+        return fetchJsonTimeout(
+            supabaseUrl + '/rest/v1/rpc/' + fnName,
+            {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify(payload || {})
+            },
+            7500
+        );
+    }
+
     function setLikeUI(liked, countVal, animate) {
         if (likeBtn) {
             likeBtn.classList.toggle('is-liked', liked);
             likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+            likeBtn.disabled = Boolean(liked);
+            likeBtn.title = liked ? 'Liked on this device · Thank you!' : 'Like this homepage';
             if (animate) {
                 likeBtn.classList.remove('is-popping');
                 void likeBtn.offsetWidth;
@@ -798,31 +879,100 @@ function initSidebarStats(cfg) {
         }
     }
 
-    /* ---- 1. Global Page Views (CounterAPI -> VerCount fallback -> local cache fallback) ---- */
-    if (viewsEl) {
-        fetchJsonTimeout(COUNTER_API + '/page-views/up', { method: 'GET' }, 5500)
+    /* ---- Mode A: Global Sync via Supabase (Recommended) ---- */
+    if (supabaseUrl && supabaseKey) {
+        setLikeUI(isLiked, null, false);
+
+        callSupabaseRpc('record_page_view', { p_device_id: deviceId })
             .then((data) => {
-                const count = (data && typeof data.count === 'number') ? data.count : 1;
-                const total = Math.max(1, count + viewsBase);
-                viewsEl.textContent = formatStatCount(total);
-                try { localStorage.setItem(LS_VIEWS_CACHE, String(total)); } catch (_) {}
+                if (data && typeof data.views === 'number' && viewsEl) {
+                    const totalViews = Math.max(1, data.views + viewsBase);
+                    viewsEl.textContent = formatStatCount(totalViews);
+                    try { localStorage.setItem(LS_VIEWS_CACHE, String(totalViews)); } catch (_) {}
+                }
+                if (data && typeof data.likes === 'number') {
+                    likesRemoteCount = Math.max(0, data.likes);
+                    if (data.liked) {
+                        isLiked = true;
+                        try { localStorage.setItem(LS_LIKED_KEY, '1'); } catch (_) {}
+                    }
+                    setLikeUI(isLiked, likesRemoteCount + likesBase, false);
+                    try { localStorage.setItem(LS_LIKES_CACHE, String(likesRemoteCount)); } catch (_) {}
+                }
             })
-            .catch(() => {
-                return fetchJsonTimeout(VERCOUNT_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ url: window.location.href, token: '' })
-                }, 5500)
-                    .then((res) => {
-                        const pv = res && res.data && Number(res.data.site_pv);
-                        if (Number.isFinite(pv) && pv > 0) {
-                            const total = pv + viewsBase;
-                            viewsEl.textContent = formatStatCount(total);
-                            try { localStorage.setItem(LS_VIEWS_CACHE, String(total)); } catch (_) {}
-                            return;
+            .catch((err) => {
+                console.warn('[Homepage Stats] Supabase sync failed, using cached values:', err);
+                if (viewsEl) {
+                    let cachedV = 0;
+                    try { cachedV = Number(localStorage.getItem(LS_VIEWS_CACHE)) || 0; } catch (_) {}
+                    if (cachedV > 0) viewsEl.textContent = formatStatCount(cachedV);
+                }
+                let cachedL = null;
+                try {
+                    const rawL = localStorage.getItem(LS_LIKES_CACHE);
+                    if (rawL !== null) cachedL = Number(rawL);
+                } catch (_) {}
+                if (Number.isFinite(cachedL)) {
+                    likesRemoteCount = Math.max(0, cachedL);
+                    setLikeUI(isLiked, likesRemoteCount + likesBase, false);
+                }
+            });
+
+        if (likeBtn) {
+            likeBtn.addEventListener('click', () => {
+                // Strictly one like per device
+                if (isLiked || likeBusy) return;
+                likeBusy = true;
+
+                const prevCount = likesRemoteCount;
+                const optimisticCount = (prevCount !== null ? prevCount : 0) + 1;
+                setLikeUI(true, optimisticCount + likesBase, true);
+
+                callSupabaseRpc('record_site_like', { p_device_id: deviceId })
+                    .then((data) => {
+                        isLiked = true;
+                        try { localStorage.setItem(LS_LIKED_KEY, '1'); } catch (_) {}
+                        if (data && typeof data.likes === 'number') {
+                            likesRemoteCount = Math.max(0, data.likes);
+                            setLikeUI(true, likesRemoteCount + likesBase, false);
+                            try { localStorage.setItem(LS_LIKES_CACHE, String(likesRemoteCount)); } catch (_) {}
                         }
-                        throw new Error('Invalid vercount payload');
+                        if (data && typeof data.views === 'number' && viewsEl) {
+                            viewsEl.textContent = formatStatCount(Math.max(1, data.views + viewsBase));
+                        }
+                    })
+                    .catch((err) => {
+                        console.warn('[Homepage Stats] Like request failed:', err);
+                        // Revert lock if request did not reach Supabase so user can retry
+                        isLiked = false;
+                        setLikeUI(false, prevCount !== null ? prevCount + likesBase : null, false);
+                    })
+                    .finally(() => {
+                        likeBusy = false;
                     });
+            });
+        }
+        return;
+    }
+
+    /* ---- Mode B: Fallback before Supabase is configured in contents/config.yml ---- */
+    console.info('[Homepage Stats] Fill supabase-url and supabase-anon-key in contents/config.yml to enable global sync.');
+
+    if (viewsEl) {
+        fetchJsonTimeout(VERCOUNT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: window.location.href, token: '' })
+        }, 5500)
+            .then((res) => {
+                const pv = res && res.data && Number(res.data.site_pv);
+                if (Number.isFinite(pv) && pv > 0) {
+                    const total = pv + viewsBase;
+                    viewsEl.textContent = formatStatCount(total);
+                    try { localStorage.setItem(LS_VIEWS_CACHE, String(total)); } catch (_) {}
+                    return;
+                }
+                throw new Error('Invalid vercount payload');
             })
             .catch(() => {
                 let cached = 0;
@@ -833,53 +983,21 @@ function initSidebarStats(cfg) {
             });
     }
 
-    /* ---- 2. Global Heart Likes (CounterAPI + optimistic UI + localStorage state) ---- */
     if (likeBtn) {
-        setLikeUI(isLiked, null, false);
-
-        fetchJsonTimeout(COUNTER_API + '/page-likes', { method: 'GET' }, 5500)
-            .then((data) => {
-                const count = (data && typeof data.count === 'number') ? data.count : 0;
-                likesRemoteCount = Math.max(0, count);
-                const total = likesRemoteCount + likesBase;
-                setLikeUI(isLiked, total, false);
-                try { localStorage.setItem(LS_LIKES_CACHE, String(likesRemoteCount)); } catch (_) {}
-            })
-            .catch(() => {
-                let cached = 0;
-                try { cached = Number(localStorage.getItem(LS_LIKES_CACHE)) || 0; } catch (_) {}
-                likesRemoteCount = Math.max(isLiked ? 1 : 0, cached);
-                setLikeUI(isLiked, likesRemoteCount + likesBase, false);
-            });
+        let cachedL = 0;
+        try { cachedL = Number(localStorage.getItem(LS_LIKES_CACHE)) || 0; } catch (_) {}
+        likesRemoteCount = Math.max(isLiked ? 1 : 0, cachedL);
+        setLikeUI(isLiked, likesRemoteCount + likesBase, false);
 
         likeBtn.addEventListener('click', () => {
-            if (likeBusy) return;
-            likeBusy = true;
-
-            const nextLiked = !isLiked;
-            isLiked = nextLiked;
-            const baseNum = likesRemoteCount !== null ? likesRemoteCount : 0;
-            likesRemoteCount = Math.max(0, baseNum + (nextLiked ? 1 : -1));
-            setLikeUI(isLiked, likesRemoteCount + likesBase, nextLiked);
-
+            if (isLiked) return;
+            isLiked = true;
+            likesRemoteCount += 1;
+            setLikeUI(true, likesRemoteCount + likesBase, true);
             try {
-                localStorage.setItem(LS_LIKED_KEY, isLiked ? '1' : '0');
+                localStorage.setItem(LS_LIKED_KEY, '1');
                 localStorage.setItem(LS_LIKES_CACHE, String(likesRemoteCount));
             } catch (_) {}
-
-            const endpoint = COUNTER_API + '/page-likes/' + (nextLiked ? 'up' : 'down');
-            fetchJsonTimeout(endpoint, { method: 'GET' }, 5500)
-                .then((data) => {
-                    if (data && typeof data.count === 'number') {
-                        likesRemoteCount = Math.max(0, data.count);
-                        setLikeUI(isLiked, likesRemoteCount + likesBase, false);
-                        try { localStorage.setItem(LS_LIKES_CACHE, String(likesRemoteCount)); } catch (_) {}
-                    }
-                })
-                .catch(() => {})
-                .finally(() => {
-                    likeBusy = false;
-                });
         });
     }
 }
