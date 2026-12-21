@@ -8,3 +8,6 @@ music-album: Children of the Sun
 music-cover: static/assets/img/music-cover.jpg
 music-src: static/assets/audio/bgm.mp3
 music-volume: 0.35
+stats-namespace: lbh1044750906-github-io
+stats-views-base: 0
+stats-likes-base: 0

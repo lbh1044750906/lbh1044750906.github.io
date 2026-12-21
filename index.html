@@ -74,7 +74,36 @@
                 <li><i class="bi bi-geo-alt" aria-hidden="true"></i>Beijing, China</li>
             </ul>
 
-            <!-- Matte Frosted-Glass Control Center Music Player (Scheme 2) -->
+            <!-- Borderless 2-Row Page Views & Heart Likes (Option 3, above Music Player, no divider between) -->
+            <div class="sidebar-stats" id="sidebar-stats" aria-label="Visitor statistics">
+                <div class="sb-stat-row">
+                    <span class="sb-stat-label">
+                        <svg class="sb-stat-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <span>Page Views</span>
+                    </span>
+                    <span class="sb-stat-num" id="sb-views-count">--</span>
+                </div>
+
+                <div class="sb-stat-row sb-like-row">
+                    <span class="sb-stat-label">
+                        <svg class="sb-stat-ico sb-heart-label-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                        </svg>
+                        <span>Say Hi / Like</span>
+                    </span>
+                    <button type="button" class="sb-like-btn" id="sb-like-btn" aria-pressed="false" aria-label="Like this homepage">
+                        <svg class="sb-like-heart" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                        </svg>
+                        <span id="sb-likes-count">--</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Flat Matte Music Player -->
             <div class="music-player" id="music-player" role="region" aria-label="Background music player">
                 <audio id="bgm-audio" src="static/assets/audio/bgm.mp3" preload="auto" autoplay loop playsinline></audio>
 

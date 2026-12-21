@@ -301,8 +301,9 @@ function initLightbox() {
     let suppressNextClick = false;
     let wheelCooldown = 0;
 
-    function collectGalleryPhotos() {
-        const figs = Array.from(document.querySelectorAll('.life-photo'));
+    function collectGalleryPhotos(targetFig) {
+        const scope = (targetFig && (targetFig.closest('.travel-panel') || targetFig.closest('.life-gallery') || targetFig.closest('.life-card'))) || document;
+        const figs = Array.from(scope.querySelectorAll('.life-photo'));
         const list = [];
         figs.forEach((fig) => {
             const pic = fig.querySelector('img');
@@ -471,7 +472,7 @@ function initLightbox() {
     }
 
     function openBox(targetFig) {
-        items = collectGalleryPhotos();
+        items = collectGalleryPhotos(targetFig);
         if (!items.length) return;
         const foundIdx = items.findIndex((it) => it.el === targetFig);
         activeIndex = foundIdx >= 0 ? foundIdx : 0;
@@ -661,8 +662,211 @@ function initLightbox() {
 }
 
 
+function syncSingleRowGalleries() {
+    document.querySelectorAll('.life-gallery.is-single-row-5').forEach((gallery) => {
+        const photos = Array.from(gallery.querySelectorAll('.life-photo'));
+        photos.forEach((fig) => {
+            fig.classList.remove('has-more-overlay');
+            const oldBadge = fig.querySelector('.life-photo-more');
+            if (oldBadge) oldBadge.remove();
+        });
+        if (photos.length > 5) {
+            const extra = photos.length - 5;
+            const fifth = photos[4];
+            fifth.classList.add('has-more-overlay');
+            const overlay = document.createElement('span');
+            overlay.className = 'life-photo-more';
+            overlay.setAttribute('aria-hidden', 'true');
+            overlay.innerHTML = '<span>+' + extra + '</span><small>' + photos.length + ' photos</small>';
+            fifth.appendChild(overlay);
+        }
+    });
+}
+
+
+function initTravelTabs() {
+    document.addEventListener('click', (e) => {
+        const tab = e.target.closest('.travel-tab[data-travel-tab]');
+        if (!tab) return;
+        const key = tab.getAttribute('data-travel-tab');
+        const card = tab.closest('.life-card') || document;
+        const tabs = card.querySelectorAll('.travel-tab[data-travel-tab]');
+        const panels = card.querySelectorAll('.travel-panel[data-travel-panel]');
+
+        tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((p) => {
+            const active = p.getAttribute('data-travel-panel') === key;
+            p.classList.toggle('is-active', active);
+        });
+    });
+}
+
+
+function formatStatCount(val) {
+    const n = Number(val);
+    if (!Number.isFinite(n) || n < 0) return '--';
+    return Math.round(n).toLocaleString('en-US');
+}
+
+
+function initSidebarStats(cfg) {
+    const viewsEl = document.getElementById('sb-views-count');
+    const likesEl = document.getElementById('sb-likes-count');
+    const likeBtn = document.getElementById('sb-like-btn');
+    const likeRow = likeBtn ? likeBtn.closest('.sb-like-row') : null;
+    if (!viewsEl && !likeBtn) return;
+
+    const ns = (cfg && cfg['stats-namespace'])
+        ? String(cfg['stats-namespace']).trim()
+        : 'lbh1044750906-github-io';
+    const viewsBase = (cfg && Number.isFinite(Number(cfg['stats-views-base'])))
+        ? Number(cfg['stats-views-base']) : 0;
+    const likesBase = (cfg && Number.isFinite(Number(cfg['stats-likes-base'])))
+        ? Number(cfg['stats-likes-base']) : 0;
+
+    const COUNTER_API = 'https://api.counterapi.dev/v1/' + encodeURIComponent(ns);
+    const VERCOUNT_URL = 'https://events.vercount.one/api/v2/log';
+    const LS_LIKED_KEY = 'bohli_homepage_liked_v1';
+    const LS_VIEWS_CACHE = 'bohli_homepage_views_cache_v1';
+    const LS_LIKES_CACHE = 'bohli_homepage_likes_cache_v1';
+
+    let isLiked = false;
+    try {
+        isLiked = localStorage.getItem(LS_LIKED_KEY) === '1';
+    } catch (_) {}
+
+    let likesRemoteCount = null;
+    let likeBusy = false;
+
+    function fetchJsonTimeout(url, options, timeoutMs) {
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        const opts = Object.assign({}, options || {});
+        if (controller) opts.signal = controller.signal;
+        const timer = controller ? setTimeout(() => controller.abort(), timeoutMs || 5500) : null;
+        return fetch(url, opts)
+            .then((resp) => {
+                if (timer) clearTimeout(timer);
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                return resp.json();
+            })
+            .catch((err) => {
+                if (timer) clearTimeout(timer);
+                throw err;
+            });
+    }
+
+    function setLikeUI(liked, countVal, animate) {
+        if (likeBtn) {
+            likeBtn.classList.toggle('is-liked', liked);
+            likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+            if (animate) {
+                likeBtn.classList.remove('is-popping');
+                void likeBtn.offsetWidth;
+                likeBtn.classList.add('is-popping');
+            }
+        }
+        if (likeRow) {
+            likeRow.classList.toggle('is-liked', liked);
+        }
+        if (likesEl && countVal !== null && countVal !== undefined) {
+            likesEl.textContent = formatStatCount(Math.max(0, countVal));
+        }
+    }
+
+    /* ---- 1. Global Page Views (CounterAPI -> VerCount fallback -> local cache fallback) ---- */
+    if (viewsEl) {
+        fetchJsonTimeout(COUNTER_API + '/page-views/up', { method: 'GET' }, 5500)
+            .then((data) => {
+                const count = (data && typeof data.count === 'number') ? data.count : 1;
+                const total = Math.max(1, count + viewsBase);
+                viewsEl.textContent = formatStatCount(total);
+                try { localStorage.setItem(LS_VIEWS_CACHE, String(total)); } catch (_) {}
+            })
+            .catch(() => {
+                return fetchJsonTimeout(VERCOUNT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: window.location.href, token: '' })
+                }, 5500)
+                    .then((res) => {
+                        const pv = res && res.data && Number(res.data.site_pv);
+                        if (Number.isFinite(pv) && pv > 0) {
+                            const total = pv + viewsBase;
+                            viewsEl.textContent = formatStatCount(total);
+                            try { localStorage.setItem(LS_VIEWS_CACHE, String(total)); } catch (_) {}
+                            return;
+                        }
+                        throw new Error('Invalid vercount payload');
+                    });
+            })
+            .catch(() => {
+                let cached = 0;
+                try { cached = Number(localStorage.getItem(LS_VIEWS_CACHE)) || 0; } catch (_) {}
+                const fallback = Math.max(1, cached + 1, viewsBase + 1);
+                viewsEl.textContent = formatStatCount(fallback);
+                try { localStorage.setItem(LS_VIEWS_CACHE, String(fallback)); } catch (_) {}
+            });
+    }
+
+    /* ---- 2. Global Heart Likes (CounterAPI + optimistic UI + localStorage state) ---- */
+    if (likeBtn) {
+        setLikeUI(isLiked, null, false);
+
+        fetchJsonTimeout(COUNTER_API + '/page-likes', { method: 'GET' }, 5500)
+            .then((data) => {
+                const count = (data && typeof data.count === 'number') ? data.count : 0;
+                likesRemoteCount = Math.max(0, count);
+                const total = likesRemoteCount + likesBase;
+                setLikeUI(isLiked, total, false);
+                try { localStorage.setItem(LS_LIKES_CACHE, String(likesRemoteCount)); } catch (_) {}
+            })
+            .catch(() => {
+                let cached = 0;
+                try { cached = Number(localStorage.getItem(LS_LIKES_CACHE)) || 0; } catch (_) {}
+                likesRemoteCount = Math.max(isLiked ? 1 : 0, cached);
+                setLikeUI(isLiked, likesRemoteCount + likesBase, false);
+            });
+
+        likeBtn.addEventListener('click', () => {
+            if (likeBusy) return;
+            likeBusy = true;
+
+            const nextLiked = !isLiked;
+            isLiked = nextLiked;
+            const baseNum = likesRemoteCount !== null ? likesRemoteCount : 0;
+            likesRemoteCount = Math.max(0, baseNum + (nextLiked ? 1 : -1));
+            setLikeUI(isLiked, likesRemoteCount + likesBase, nextLiked);
+
+            try {
+                localStorage.setItem(LS_LIKED_KEY, isLiked ? '1' : '0');
+                localStorage.setItem(LS_LIKES_CACHE, String(likesRemoteCount));
+            } catch (_) {}
+
+            const endpoint = COUNTER_API + '/page-likes/' + (nextLiked ? 'up' : 'down');
+            fetchJsonTimeout(endpoint, { method: 'GET' }, 5500)
+                .then((data) => {
+                    if (data && typeof data.count === 'number') {
+                        likesRemoteCount = Math.max(0, data.count);
+                        setLikeUI(isLiked, likesRemoteCount + likesBase, false);
+                        try { localStorage.setItem(LS_LIKES_CACHE, String(likesRemoteCount)); } catch (_) {}
+                    }
+                })
+                .catch(() => {})
+                .finally(() => {
+                    likeBusy = false;
+                });
+        });
+    }
+}
+
+
 window.addEventListener('DOMContentLoaded', () => {
     initLightbox();
+    initTravelTabs();
     const musicCtrl = initMusicPlayer();
 
     /* ---- Load YAML config ---- */
@@ -685,9 +889,11 @@ window.addEventListener('DOMContentLoaded', () => {
                 }
             });
             musicCtrl.applyConfig(yml);
+            initSidebarStats(yml);
         })
         .catch((err) => {
             console.error('config.yml load failed:', err);
+            initSidebarStats({});
         });
 
 
@@ -705,7 +911,10 @@ window.addEventListener('DOMContentLoaded', () => {
             .then((md) => {
                 const html = marked.parse(md);
                 const el = document.getElementById(name + '-md');
-                if (el) el.innerHTML = html;
+                if (el) {
+                    el.innerHTML = html;
+                    if (name === 'hobbies') syncSingleRowGalleries();
+                }
             })
             .catch((err) => console.error(name + '.md load failed:', err));
     });
