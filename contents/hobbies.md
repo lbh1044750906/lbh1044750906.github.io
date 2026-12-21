@@ -12,100 +12,292 @@
 
 <p class="life-intro">Interested in color theory, layout balance, and minimalist interface aesthetics, with a preference for low-saturation academic figures and neutral matte frosted-glass textures. Both the visual design of this homepage and the palettes of my paper architecture figures are crafted by hand.</p>
 
-<div class="color-showcases">
-<!-- Showcase 1: DisGAR Framework & Extracted Palette (click figure to zoom, click any swatch to copy #HEX) -->
+<!-- Paper figure filter tabs (consistent with Traveling tabs; add new papers here) -->
+<div class="color-tabs" role="tablist" aria-label="Paper figure palettes">
+<button type="button" class="travel-tab is-active" data-color-tab="disgar" role="tab" aria-selected="true">EMNLP 2026 · DisGAR</button>
+<button type="button" class="travel-tab" data-color-tab="tc2025" role="tab" aria-selected="false">IEEE TC 2025 · Remote PPG</button>
+<button type="button" class="travel-tab" data-color-tab="jcs2024" role="tab" aria-selected="false">Journal of Cyber Security · 2024</button>
+<span class="travel-tab-more" aria-hidden="true">More figures · Ongoing</span>
+</div>
+
+<div class="color-panels">
+<!-- Paper 1: EMNLP 2026 DisGAR -->
+<div class="color-panel is-active" data-color-panel="disgar" role="tabpanel">
 <div class="color-showcase">
 <div class="color-showcase-head">
+<div class="color-showcase-meta">
 <span class="life-badge">EMNLP 2026 · DisGAR</span>
 <span class="color-showcase-title">Method Overview Figure &amp; Extracted Color Palette</span>
 </div>
+<button type="button" class="copy-palette-btn" data-copy-palette="EMNLP 2026 DisGAR (12 colors) | Blue: #DCE7F1, #ABCEFF, #5C87A9 | Green & Teal: #DEEBD4, #BBD7AE, #43BCAC | Warm: #F4F1E3, #FFEBD0, #EAAE82, #FFA29F | Neutral: #EDEDED, #AEAEAE" data-count="12">
+<svg width="11.5" height="11.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Copy Palette</span>
+</button>
+</div>
 
-<figure class="life-photo color-figure" data-caption="DisGAR Framework Overview · Low-Saturation Academic Palette">
+<figure class="life-photo color-figure" data-caption="EMNLP 2026 · DisGAR Framework Overview — Low-Saturation Academic Palette">
 <img src="static/assets/img/hobbies/color-disgar-framework.png" alt="DisGAR Framework Overview Figure" loading="lazy">
 <figcaption class="color-zoom-hint"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg><span>Click to zoom</span></figcaption>
 </figure>
 
-<div class="palette-strip" aria-label="Extracted colors from DisGAR framework figure">
-<button type="button" class="palette-chip" data-copy-hex="#DCE7F1" title="Click to copy #DCE7F1 · RGB(220, 231, 241)">
-<span class="palette-chip-color" style="background:#DCE7F1;"></span>
-<span class="palette-chip-info">
-<code class="palette-chip-hex">#DCE7F1</code>
-<span class="palette-chip-name">Ice Mist</span>
-</span>
-</button>
-<button type="button" class="palette-chip" data-copy-hex="#DEEBD4" title="Click to copy #DEEBD4 · RGB(222, 235, 212)">
-<span class="palette-chip-color" style="background:#DEEBD4;"></span>
-<span class="palette-chip-info">
-<code class="palette-chip-hex">#DEEBD4</code>
-<span class="palette-chip-name">Pale Sage</span>
-</span>
-</button>
-<button type="button" class="palette-chip" data-copy-hex="#F4F1E3" title="Click to copy #F4F1E3 · RGB(244, 241, 227)">
-<span class="palette-chip-color" style="background:#F4F1E3;"></span>
-<span class="palette-chip-info">
-<code class="palette-chip-hex">#F4F1E3</code>
-<span class="palette-chip-name">Warm Cream</span>
-</span>
-</button>
-<button type="button" class="palette-chip" data-copy-hex="#FFEBD0" title="Click to copy #FFEBD0 · RGB(255, 235, 208)">
-<span class="palette-chip-color" style="background:#FFEBD0;"></span>
-<span class="palette-chip-info">
-<code class="palette-chip-hex">#FFEBD0</code>
-<span class="palette-chip-name">Soft Apricot</span>
-</span>
-</button>
-<button type="button" class="palette-chip" data-copy-hex="#5C87A9" title="Click to copy #5C87A9 · RGB(92, 135, 169)">
-<span class="palette-chip-color" style="background:#5C87A9;"></span>
-<span class="palette-chip-info">
-<code class="palette-chip-hex">#5C87A9</code>
-<span class="palette-chip-name">Slate Blue</span>
-</span>
-</button>
-<button type="button" class="palette-chip" data-copy-hex="#EAAE82" title="Click to copy #EAAE82 · RGB(234, 174, 130)">
-<span class="palette-chip-color" style="background:#EAAE82;"></span>
-<span class="palette-chip-info">
-<code class="palette-chip-hex">#EAAE82</code>
-<span class="palette-chip-name">Warm Peach</span>
-</span>
-</button>
-<button type="button" class="palette-chip" data-copy-hex="#43BCAC" title="Click to copy #43BCAC · RGB(67, 188, 172)">
-<span class="palette-chip-color" style="background:#43BCAC;"></span>
-<span class="palette-chip-info">
-<code class="palette-chip-hex">#43BCAC</code>
-<span class="palette-chip-name">Mint Teal</span>
-</span>
-</button>
-<button type="button" class="palette-chip" data-copy-hex="#BBD7AE" title="Click to copy #BBD7AE · RGB(187, 215, 174)">
-<span class="palette-chip-color" style="background:#BBD7AE;"></span>
-<span class="palette-chip-info">
-<code class="palette-chip-hex">#BBD7AE</code>
-<span class="palette-chip-name">Sage Green</span>
-</span>
-</button>
+<div class="prop-block">
+<div class="prop-meta">
+<span class="prop-title">AREA PROPORTION</span>
+<span class="prop-ratio">61.7% Neutral · 15.5% Blue · 12.7% Green &amp; Teal · 10.0% Warm</span>
+</div>
+<div class="prop-bar" aria-label="Pixel area proportion bar">
+<span class="prop-seg" style="flex:58.40 0 3px;background:#EDEDED;" title="#EDEDED · Cloud Gray (58.4%)"></span>
+<span class="prop-seg" style="flex:3.35 0 3px;background:#AEAEAE;" title="#AEAEAE · Silver Gray (3.4%)"></span>
+<span class="prop-seg" style="flex:14.12 0 3px;background:#DCE7F1;" title="#DCE7F1 · Ice Mist (14.1%)"></span>
+<span class="prop-seg" style="flex:0.89 0 3px;background:#5C87A9;" title="#5C87A9 · Slate Blue (0.9%)"></span>
+<span class="prop-seg" style="flex:0.52 0 3px;background:#ABCEFF;" title="#ABCEFF · Sky Blue (0.5%)"></span>
+<span class="prop-seg" style="flex:6.14 0 3px;background:#BBD7AE;" title="#BBD7AE · Sage Green (6.1%)"></span>
+<span class="prop-seg" style="flex:6.02 0 3px;background:#DEEBD4;" title="#DEEBD4 · Pale Sage (6.0%)"></span>
+<span class="prop-seg" style="flex:0.58 0 3px;background:#43BCAC;" title="#43BCAC · Mint Teal (0.6%)"></span>
+<span class="prop-seg" style="flex:5.04 0 3px;background:#F4F1E3;" title="#F4F1E3 · Warm Cream (5.0%)"></span>
+<span class="prop-seg" style="flex:2.69 0 3px;background:#FFEBD0;" title="#FFEBD0 · Soft Apricot (2.7%)"></span>
+<span class="prop-seg" style="flex:1.63 0 3px;background:#EAAE82;" title="#EAAE82 · Warm Peach (1.6%)"></span>
+<span class="prop-seg" style="flex:0.63 0 3px;background:#FFA29F;" title="#FFA29F · Coral Blush (0.6%)"></span>
 </div>
 </div>
 
-<!-- To add another paper figure + extracted color palette, copy and uncomment below:
+<div class="rb-wrap" data-default-hex="#5C87A9" data-default-name="Slate Blue" data-default-role="Stylistic noise">
+<div class="rb-inspect-bar">
+<div class="rb-inspect-pill" aria-live="polite">
+<span class="rb-tt-dot" style="background:#5C87A9;"></span>
+<code class="rb-tt-hex">#5C87A9</code>
+<span class="rb-tt-name">Slate Blue · Stylistic noise</span>
+<span class="rb-tt-act">Click to copy</span>
+</div>
+</div>
+<div class="rb-row" role="group" aria-label="Color palette grouped by color family">
+<div class="rb-group" style="flex:3 1 0%;">
+<div class="rb-track">
+<button type="button" class="rb-seg" style="background:#DCE7F1;" data-copy-hex="#DCE7F1" data-color-name="Ice Mist" data-color-role="Base model & FC Layer" aria-label="Copy #DCE7F1 (Ice Mist · Base model & FC Layer)"><span class="rb-seg-hex">#DCE7F1</span></button>
+<button type="button" class="rb-seg" style="background:#ABCEFF;" data-copy-hex="#ABCEFF" data-color-name="Sky Blue" data-color-role="Attention input nodes" aria-label="Copy #ABCEFF (Sky Blue · Attention input nodes)"><span class="rb-seg-hex">#ABCEFF</span></button>
+<button type="button" class="rb-seg is-dark" style="background:#5C87A9;" data-copy-hex="#5C87A9" data-color-name="Slate Blue" data-color-role="Stylistic noise" aria-label="Copy #5C87A9 (Slate Blue · Stylistic noise)"><span class="rb-seg-hex">#5C87A9</span></button>
+</div>
+<div class="rb-foot"><span class="rb-lbl">Blue</span><span class="rb-cnt">3</span></div>
+</div>
+<div class="rb-group" style="flex:3 1 0%;">
+<div class="rb-track">
+<button type="button" class="rb-seg" style="background:#DEEBD4;" data-copy-hex="#DEEBD4" data-color-name="Pale Sage" data-color-role="Average Pooling outer" aria-label="Copy #DEEBD4 (Pale Sage · Average Pooling outer)"><span class="rb-seg-hex">#DEEBD4</span></button>
+<button type="button" class="rb-seg" style="background:#BBD7AE;" data-copy-hex="#BBD7AE" data-color-name="Sage Green" data-color-role="Pooling inner, Softmax & Other Info" aria-label="Copy #BBD7AE (Sage Green · Pooling inner, Softmax & Other Info)"><span class="rb-seg-hex">#BBD7AE</span></button>
+<button type="button" class="rb-seg is-dark" style="background:#43BCAC;" data-copy-hex="#43BCAC" data-color-name="Mint Teal" data-color-role="Machine-generated GAR" aria-label="Copy #43BCAC (Mint Teal · Machine-generated GAR)"><span class="rb-seg-hex">#43BCAC</span></button>
+</div>
+<div class="rb-foot"><span class="rb-lbl">Green &amp; Teal</span><span class="rb-cnt">3</span></div>
+</div>
+<div class="rb-group" style="flex:4 1 0%;">
+<div class="rb-track">
+<button type="button" class="rb-seg" style="background:#F4F1E3;" data-copy-hex="#F4F1E3" data-color-name="Warm Cream" data-color-role="Two-Stage Training box" aria-label="Copy #F4F1E3 (Warm Cream · Two-Stage Training box)"><span class="rb-seg-hex">#F4F1E3</span></button>
+<button type="button" class="rb-seg" style="background:#FFEBD0;" data-copy-hex="#FFEBD0" data-color-name="Soft Apricot" data-color-role="Batch note callout" aria-label="Copy #FFEBD0 (Soft Apricot · Batch note callout)"><span class="rb-seg-hex">#FFEBD0</span></button>
+<button type="button" class="rb-seg" style="background:#EAAE82;" data-copy-hex="#EAAE82" data-color-name="Warm Peach" data-color-role="Human-written GAR" aria-label="Copy #EAAE82 (Warm Peach · Human-written GAR)"><span class="rb-seg-hex">#EAAE82</span></button>
+<button type="button" class="rb-seg" style="background:#FFA29F;" data-copy-hex="#FFA29F" data-color-name="Coral Blush" data-color-role="Attention hidden nodes" aria-label="Copy #FFA29F (Coral Blush · Attention hidden nodes)"><span class="rb-seg-hex">#FFA29F</span></button>
+</div>
+<div class="rb-foot"><span class="rb-lbl">Warm</span><span class="rb-cnt">4</span></div>
+</div>
+<div class="rb-group" style="flex:2 1 0%;">
+<div class="rb-track">
+<button type="button" class="rb-seg" style="background:#EDEDED;" data-copy-hex="#EDEDED" data-color-name="Cloud Gray" data-color-role="Module containers & L2 Norm" aria-label="Copy #EDEDED (Cloud Gray · Module containers & L2 Norm)"><span class="rb-seg-hex">#EDEDED</span></button>
+<button type="button" class="rb-seg" style="background:#AEAEAE;" data-copy-hex="#AEAEAE" data-color-name="Silver Gray" data-color-role="MLP neurons" aria-label="Copy #AEAEAE (Silver Gray · MLP neurons)"><span class="rb-seg-hex">#AEAEAE</span></button>
+</div>
+<div class="rb-foot"><span class="rb-lbl">Neutral</span><span class="rb-cnt">2</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Paper 2: IEEE TC 2025 Remote PPG (Two paired figures side-by-side + unified palette ribbon) -->
+<div class="color-panel" data-color-panel="tc2025" role="tabpanel">
 <div class="color-showcase">
 <div class="color-showcase-head">
-<span class="life-badge">Venue · Paper</span>
-<span class="color-showcase-title">Figure Title &amp; Extracted Palette</span>
+<div class="color-showcase-meta">
+<span class="life-badge">IEEE TC 2025 · Remote PPG</span>
+<span class="color-showcase-title">FHE-CNN Authentication Pipeline &amp; E-Health Scenarios</span>
 </div>
-<figure class="life-photo color-figure" data-caption="Paper Figure Caption">
-<img src="static/assets/img/hobbies/color-next-figure.png" alt="Paper figure" loading="lazy">
-<figcaption class="color-zoom-hint"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg><span>Click to zoom</span></figcaption>
-</figure>
-<div class="palette-strip">
-<button type="button" class="palette-chip" data-copy-hex="#DDE8F2" title="Click to copy #DDE8F2">
-<span class="palette-chip-color" style="background:#DDE8F2;"></span>
-<span class="palette-chip-info">
-<code class="palette-chip-hex">#DDE8F2</code>
-<span class="palette-chip-name">Ice Mist</span>
-</span>
+<button type="button" class="copy-palette-btn" data-copy-palette="IEEE TC 2025 Remote PPG (14 colors) | Blue: #97C4FF, #B0C0FE, #346AF1, #188CD9 | Green & Teal: #87CFE5, #72DBCC, #8FD6AA, #B4CC80 | Warm & Rose: #FCCC7A, #FEB57E, #FEA3A0, #EDB1CD, #D21A2C | Neutral: #7E7E7E" data-count="14">
+<svg width="11.5" height="11.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Copy Palette</span>
 </button>
 </div>
+
+<div class="color-figure-pair">
+<figure class="life-photo color-figure is-paired" data-caption="IEEE TC 2025 · Fig. 1 — Client-Cloud CKKS FHE &amp; FHE-based CNN Method Pipeline">
+<div class="color-figure-stage">
+<img src="static/assets/img/hobbies/color-tc2025-process.jpg" alt="Client Computing Platform and Cloud Server FHE-CNN Method Pipeline" loading="lazy">
 </div>
-      -->
+<span class="color-pair-tag">Fig. 1 · FHE-CNN Method Pipeline</span>
+<figcaption class="color-zoom-hint"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg><span>Click to zoom</span></figcaption>
+</figure>
+
+<figure class="life-photo color-figure is-paired" data-caption="IEEE TC 2025 · Fig. 2 — Online E-Health &amp; Medical Device rPPG Application Scenarios">
+<div class="color-figure-stage">
+<img src="static/assets/img/hobbies/color-tc2025-ehealth.jpg" alt="Online Authentication of E-health System and Medical Device Application Scenarios" loading="lazy">
+</div>
+<span class="color-pair-tag">Fig. 2 · Application Scenarios</span>
+<figcaption class="color-zoom-hint"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg><span>Click to zoom</span></figcaption>
+</figure>
+</div>
+<div class="prop-block">
+<div class="prop-meta">
+<span class="prop-title">AREA PROPORTION</span>
+<span class="prop-ratio">39.9% Blue · 34.7% Warm &amp; Rose · 20.7% Green &amp; Teal · 4.6% Neutral</span>
+</div>
+<div class="prop-bar" aria-label="Pixel area proportion bar">
+<span class="prop-seg" style="flex:13.77 0 3px;background:#97C4FF;" title="#97C4FF · Sky Azure (13.8%)"></span>
+<span class="prop-seg" style="flex:12.50 0 3px;background:#188CD9;" title="#188CD9 · Cerulean (12.5%)"></span>
+<span class="prop-seg" style="flex:7.87 0 3px;background:#B0C0FE;" title="#B0C0FE · Soft Indigo (7.9%)"></span>
+<span class="prop-seg" style="flex:5.80 0 3px;background:#346AF1;" title="#346AF1 · Royal Blue (5.8%)"></span>
+<span class="prop-seg" style="flex:10.15 0 3px;background:#FCCC7A;" title="#FCCC7A · Amber Gold (10.2%)"></span>
+<span class="prop-seg" style="flex:10.10 0 3px;background:#FEA3A0;" title="#FEA3A0 · Coral Peach (10.1%)"></span>
+<span class="prop-seg" style="flex:7.97 0 3px;background:#EDB1CD;" title="#EDB1CD · Orchid Pink (8.0%)"></span>
+<span class="prop-seg" style="flex:4.64 0 3px;background:#FEB57E;" title="#FEB57E · Apricot (4.6%)"></span>
+<span class="prop-seg" style="flex:1.88 0 3px;background:#D21A2C;" title="#D21A2C · PPG Crimson (1.9%)"></span>
+<span class="prop-seg" style="flex:9.22 0 3px;background:#87CFE5;" title="#87CFE5 · Glacier Cyan (9.2%)"></span>
+<span class="prop-seg" style="flex:4.99 0 3px;background:#72DBCC;" title="#72DBCC · Mint Aqua (5.0%)"></span>
+<span class="prop-seg" style="flex:3.86 0 3px;background:#B4CC80;" title="#B4CC80 · Olive Sage (3.9%)"></span>
+<span class="prop-seg" style="flex:2.63 0 3px;background:#8FD6AA;" title="#8FD6AA · Fresh Mint (2.6%)"></span>
+<span class="prop-seg" style="flex:4.62 0 3px;background:#7E7E7E;" title="#7E7E7E · Slate Gray (4.6%)"></span>
+</div>
+</div>
+
+<div class="rb-wrap" data-default-hex="#97C4FF" data-default-name="Sky Azure" data-default-role="Client Platform & Training boxes">
+<div class="rb-inspect-bar">
+<div class="rb-inspect-pill" aria-live="polite">
+<span class="rb-tt-dot" style="background:#97C4FF;"></span>
+<code class="rb-tt-hex">#97C4FF</code>
+<span class="rb-tt-name">Sky Azure · Client Platform & Training boxes</span>
+<span class="rb-tt-act">Click to copy</span>
+</div>
+</div>
+<div class="rb-row" role="group" aria-label="Color palette grouped by color family">
+<div class="rb-group" style="flex:4 1 0%;">
+<div class="rb-track">
+<button type="button" class="rb-seg" style="background:#97C4FF;" data-copy-hex="#97C4FF" data-color-name="Sky Azure" data-color-role="Client Platform & Training boxes" aria-label="Copy #97C4FF (Sky Azure · Client Platform & Training boxes)"><span class="rb-seg-hex">#97C4FF</span></button>
+<button type="button" class="rb-seg" style="background:#B0C0FE;" data-copy-hex="#B0C0FE" data-color-name="Soft Indigo" data-color-role="Training banner" aria-label="Copy #B0C0FE (Soft Indigo · Training banner)"><span class="rb-seg-hex">#B0C0FE</span></button>
+<button type="button" class="rb-seg is-dark" style="background:#346AF1;" data-copy-hex="#346AF1" data-color-name="Royal Blue" data-color-role="Online Auth & Client frame" aria-label="Copy #346AF1 (Royal Blue · Online Auth & Client frame)"><span class="rb-seg-hex">#346AF1</span></button>
+<button type="button" class="rb-seg is-dark" style="background:#188CD9;" data-copy-hex="#188CD9" data-color-name="Cerulean" data-color-role="Service Provider cloud" aria-label="Copy #188CD9 (Cerulean · Service Provider cloud)"><span class="rb-seg-hex">#188CD9</span></button>
+</div>
+<div class="rb-foot"><span class="rb-lbl">Blue</span><span class="rb-cnt">4</span></div>
+</div>
+<div class="rb-group" style="flex:4 1 0%;">
+<div class="rb-track">
+<button type="button" class="rb-seg" style="background:#87CFE5;" data-copy-hex="#87CFE5" data-color-name="Glacier Cyan" data-color-role="Signal Pre-processing" aria-label="Copy #87CFE5 (Glacier Cyan · Signal Pre-processing)"><span class="rb-seg-hex">#87CFE5</span></button>
+<button type="button" class="rb-seg" style="background:#72DBCC;" data-copy-hex="#72DBCC" data-color-name="Mint Aqua" data-color-role="Cloud Server bar" aria-label="Copy #72DBCC (Mint Aqua · Cloud Server bar)"><span class="rb-seg-hex">#72DBCC</span></button>
+<button type="button" class="rb-seg" style="background:#8FD6AA;" data-copy-hex="#8FD6AA" data-color-name="Fresh Mint" data-color-role="FHE transfer arrows" aria-label="Copy #8FD6AA (Fresh Mint · FHE transfer arrows)"><span class="rb-seg-hex">#8FD6AA</span></button>
+<button type="button" class="rb-seg" style="background:#B4CC80;" data-copy-hex="#B4CC80" data-color-name="Olive Sage" data-color-role="Security Mgmt & FHE Ops" aria-label="Copy #B4CC80 (Olive Sage · Security Mgmt & FHE Ops)"><span class="rb-seg-hex">#B4CC80</span></button>
+</div>
+<div class="rb-foot"><span class="rb-lbl">Green &amp; Teal</span><span class="rb-cnt">4</span></div>
+</div>
+<div class="rb-group" style="flex:5 1 0%;">
+<div class="rb-track">
+<button type="button" class="rb-seg" style="background:#FCCC7A;" data-copy-hex="#FCCC7A" data-color-name="Amber Gold" data-color-role="FHE-based CNN box" aria-label="Copy #FCCC7A (Amber Gold · FHE-based CNN box)"><span class="rb-seg-hex">#FCCC7A</span></button>
+<button type="button" class="rb-seg" style="background:#FEB57E;" data-copy-hex="#FEB57E" data-color-name="Apricot" data-color-role="Feature Extraction" aria-label="Copy #FEB57E (Apricot · Feature Extraction)"><span class="rb-seg-hex">#FEB57E</span></button>
+<button type="button" class="rb-seg" style="background:#FEA3A0;" data-copy-hex="#FEA3A0" data-color-name="Coral Peach" data-color-role="PPG Signal Collection" aria-label="Copy #FEA3A0 (Coral Peach · PPG Signal Collection)"><span class="rb-seg-hex">#FEA3A0</span></button>
+<button type="button" class="rb-seg" style="background:#EDB1CD;" data-copy-hex="#EDB1CD" data-color-name="Orchid Pink" data-color-role="Authentication & Medical arrows" aria-label="Copy #EDB1CD (Orchid Pink · Authentication & Medical arrows)"><span class="rb-seg-hex">#EDB1CD</span></button>
+<button type="button" class="rb-seg is-dark" style="background:#D21A2C;" data-copy-hex="#D21A2C" data-color-name="PPG Crimson" data-color-role="PPG waveforms & FHE accents" aria-label="Copy #D21A2C (PPG Crimson · PPG waveforms & FHE accents)"><span class="rb-seg-hex">#D21A2C</span></button>
+</div>
+<div class="rb-foot"><span class="rb-lbl">Warm &amp; Rose</span><span class="rb-cnt">5</span></div>
+</div>
+<div class="rb-group" style="flex:1.45 1 0%;">
+<div class="rb-track">
+<button type="button" class="rb-seg is-dark" style="background:#7E7E7E;" data-copy-hex="#7E7E7E" data-color-name="Slate Gray" data-color-role="Pipeline flow arrows" aria-label="Copy #7E7E7E (Slate Gray · Pipeline flow arrows)"><span class="rb-seg-hex">#7E7E7E</span></button>
+</div>
+<div class="rb-foot"><span class="rb-lbl">Neutral</span><span class="rb-cnt">1</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Paper 3: Journal of Cyber Security 2024 — Privacy Policy Automated Classification -->
+<div class="color-panel" data-color-panel="jcs2024" role="tabpanel">
+<div class="color-showcase">
+<div class="color-showcase-head">
+<div class="color-showcase-meta">
+<span class="life-badge">Journal of Cyber Security · 2024</span>
+<span class="color-showcase-title">Privacy Policy Automated Classification Pipeline</span>
+</div>
+<button type="button" class="copy-palette-btn" data-copy-palette="Journal of Cyber Security 2024 Privacy Policy (14 colors) | Blue & Lavender: #DCE8FF, #E1DCFC, #88B0F5, #3858BC | Green: #EAF1D0, #E1EBB9, #BBE3C9 | Warm & Coral: #F4EFDC, #FFD78F, #FECCAB, #FF9188, #D64B67 | Neutral: #DADADA, #7E7E7E" data-count="14">
+<svg width="11.5" height="11.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Copy Palette</span>
+</button>
+</div>
+
+<figure class="life-photo color-figure is-centered" data-caption="Journal of Cyber Security 2024 · Privacy Policy Compliance Classification Architecture">
+<img src="static/assets/img/hobbies/color-jcs2024-privacy-policy.png" alt="Privacy Policy Automated Classification Method Architecture" loading="lazy">
+<figcaption class="color-zoom-hint"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg><span>Click to zoom</span></figcaption>
+</figure>
+
+<div class="prop-block">
+<div class="prop-meta">
+<span class="prop-title">AREA PROPORTION</span>
+<span class="prop-ratio">38.2% Green · 23.9% Warm &amp; Coral · 22.1% Neutral · 15.9% Blue &amp; Lavender</span>
+</div>
+<div class="prop-bar" aria-label="Pixel area proportion bar">
+<span class="prop-seg" style="flex:14.40 0 3px;background:#E1EBB9;" title="#E1EBB9 · Soft Olive (14.4%)"></span>
+<span class="prop-seg" style="flex:12.03 0 3px;background:#EAF1D0;" title="#EAF1D0 · Pale Sprout (12.0%)"></span>
+<span class="prop-seg" style="flex:11.78 0 3px;background:#BBE3C9;" title="#BBE3C9 · Mint Sage (11.8%)"></span>
+<span class="prop-seg" style="flex:16.86 0 3px;background:#F4EFDC;" title="#F4EFDC · Warm Ivory (16.9%)"></span>
+<span class="prop-seg" style="flex:4.41 0 3px;background:#FECCAB;" title="#FECCAB · Warm Peach (4.4%)"></span>
+<span class="prop-seg" style="flex:1.19 0 3px;background:#FFD78F;" title="#FFD78F · Soft Honey (1.2%)"></span>
+<span class="prop-seg" style="flex:0.92 0 3px;background:#FF9188;" title="#FF9188 · Soft Coral (0.9%)"></span>
+<span class="prop-seg" style="flex:0.47 0 3px;background:#D64B67;" title="#D64B67 · Rose Crimson (0.5%)"></span>
+<span class="prop-seg" style="flex:13.84 0 3px;background:#DADADA;" title="#DADADA · Cloud Gray (13.8%)"></span>
+<span class="prop-seg" style="flex:8.24 0 3px;background:#7E7E7E;" title="#7E7E7E · Slate Gray (8.2%)"></span>
+<span class="prop-seg" style="flex:8.20 0 3px;background:#DCE8FF;" title="#DCE8FF · Ice Mist (8.2%)"></span>
+<span class="prop-seg" style="flex:6.00 0 3px;background:#E1DCFC;" title="#E1DCFC · Soft Lavender (6.0%)"></span>
+<span class="prop-seg" style="flex:1.07 0 3px;background:#88B0F5;" title="#88B0F5 · Periwinkle (1.1%)"></span>
+<span class="prop-seg" style="flex:0.60 0 3px;background:#3858BC;" title="#3858BC · Cobalt Blue (0.6%)"></span>
+</div>
+</div>
+
+<div class="rb-wrap" data-default-hex="#E1EBB9" data-default-name="Soft Olive" data-default-role="N-gram feature layer">
+<div class="rb-inspect-bar">
+<div class="rb-inspect-pill" aria-live="polite">
+<span class="rb-tt-dot" style="background:#E1EBB9;"></span>
+<code class="rb-tt-hex">#E1EBB9</code>
+<span class="rb-tt-name">Soft Olive · N-gram feature layer</span>
+<span class="rb-tt-act">Click to copy</span>
+</div>
+</div>
+<div class="rb-row" role="group" aria-label="Color palette grouped by color family">
+<div class="rb-group" style="flex:4 1 0%;">
+<div class="rb-track">
+<button type="button" class="rb-seg" style="background:#DCE8FF;" data-copy-hex="#DCE8FF" data-color-name="Ice Mist" data-color-role="Last_hidden_state box" aria-label="Copy #DCE8FF (Ice Mist · Last_hidden_state box)"><span class="rb-seg-hex">#DCE8FF</span></button>
+<button type="button" class="rb-seg" style="background:#E1DCFC;" data-copy-hex="#E1DCFC" data-color-name="Soft Lavender" data-color-role="Multi-Head Attention stack" aria-label="Copy #E1DCFC (Soft Lavender · Multi-Head Attention stack)"><span class="rb-seg-hex">#E1DCFC</span></button>
+<button type="button" class="rb-seg" style="background:#88B0F5;" data-copy-hex="#88B0F5" data-color-name="Periwinkle" data-color-role="Blue capsules & matrix" aria-label="Copy #88B0F5 (Periwinkle · Blue capsules & matrix)"><span class="rb-seg-hex">#88B0F5</span></button>
+<button type="button" class="rb-seg is-dark" style="background:#3858BC;" data-copy-hex="#3858BC" data-color-name="Cobalt Blue" data-color-role="Blue routing arrows" aria-label="Copy #3858BC (Cobalt Blue · Blue routing arrows)"><span class="rb-seg-hex">#3858BC</span></button>
+</div>
+<div class="rb-foot"><span class="rb-lbl">Blue &amp; Lavender</span><span class="rb-cnt">4</span></div>
+</div>
+<div class="rb-group" style="flex:3 1 0%;">
+<div class="rb-track">
+<button type="button" class="rb-seg" style="background:#EAF1D0;" data-copy-hex="#EAF1D0" data-color-name="Pale Sprout" data-color-role="Multi-Conv1d blocks" aria-label="Copy #EAF1D0 (Pale Sprout · Multi-Conv1d blocks)"><span class="rb-seg-hex">#EAF1D0</span></button>
+<button type="button" class="rb-seg" style="background:#E1EBB9;" data-copy-hex="#E1EBB9" data-color-name="Soft Olive" data-color-role="N-gram feature layer" aria-label="Copy #E1EBB9 (Soft Olive · N-gram feature layer)"><span class="rb-seg-hex">#E1EBB9</span></button>
+<button type="button" class="rb-seg" style="background:#BBE3C9;" data-copy-hex="#BBE3C9" data-color-name="Mint Sage" data-color-role="GELU & matrix green" aria-label="Copy #BBE3C9 (Mint Sage · GELU & matrix green)"><span class="rb-seg-hex">#BBE3C9</span></button>
+</div>
+<div class="rb-foot"><span class="rb-lbl">Green</span><span class="rb-cnt">3</span></div>
+</div>
+<div class="rb-group" style="flex:5 1 0%;">
+<div class="rb-track">
+<button type="button" class="rb-seg" style="background:#F4EFDC;" data-copy-hex="#F4EFDC" data-color-name="Warm Ivory" data-color-role="Adaptive KDE_routing box" aria-label="Copy #F4EFDC (Warm Ivory · Adaptive KDE_routing box)"><span class="rb-seg-hex">#F4EFDC</span></button>
+<button type="button" class="rb-seg" style="background:#FFD78F;" data-copy-hex="#FFD78F" data-color-name="Soft Honey" data-color-role="Deep & Flatten capsules" aria-label="Copy #FFD78F (Soft Honey · Deep & Flatten capsules)"><span class="rb-seg-hex">#FFD78F</span></button>
+<button type="button" class="rb-seg" style="background:#FECCAB;" data-copy-hex="#FECCAB" data-color-name="Warm Peach" data-color-role="ReLU activation bars" aria-label="Copy #FECCAB (Warm Peach · ReLU activation bars)"><span class="rb-seg-hex">#FECCAB</span></button>
+<button type="button" class="rb-seg" style="background:#FF9188;" data-copy-hex="#FF9188" data-color-name="Soft Coral" data-color-role="Coral capsules & matrix" aria-label="Copy #FF9188 (Soft Coral · Coral capsules & matrix)"><span class="rb-seg-hex">#FF9188</span></button>
+<button type="button" class="rb-seg is-dark" style="background:#D64B67;" data-copy-hex="#D64B67" data-color-name="Rose Crimson" data-color-role="Red routing arrows" aria-label="Copy #D64B67 (Rose Crimson · Red routing arrows)"><span class="rb-seg-hex">#D64B67</span></button>
+</div>
+<div class="rb-foot"><span class="rb-lbl">Warm &amp; Coral</span><span class="rb-cnt">5</span></div>
+</div>
+<div class="rb-group" style="flex:2 1 0%;">
+<div class="rb-track">
+<button type="button" class="rb-seg" style="background:#DADADA;" data-copy-hex="#DADADA" data-color-name="Cloud Gray" data-color-role="BatchNorm1d & legend" aria-label="Copy #DADADA (Cloud Gray · BatchNorm1d & legend)"><span class="rb-seg-hex">#DADADA</span></button>
+<button type="button" class="rb-seg is-dark" style="background:#7E7E7E;" data-copy-hex="#7E7E7E" data-color-name="Slate Gray" data-color-role="Pipeline connectors" aria-label="Copy #7E7E7E (Slate Gray · Pipeline connectors)"><span class="rb-seg-hex">#7E7E7E</span></button>
+</div>
+<div class="rb-foot"><span class="rb-lbl">Neutral</span><span class="rb-cnt">2</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
 </div>
 </article>
 

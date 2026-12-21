@@ -303,7 +303,7 @@ function initLightbox() {
     let wheelCooldown = 0;
 
     function collectGalleryPhotos(targetFig) {
-        const scope = (targetFig && (targetFig.closest('.travel-panel') || targetFig.closest('.life-gallery') || targetFig.closest('.life-card'))) || document;
+        const scope = (targetFig && (targetFig.closest('.color-panel') || targetFig.closest('.travel-panel') || targetFig.closest('.life-gallery') || targetFig.closest('.life-card'))) || document;
         const figs = Array.from(scope.querySelectorAll('.life-photo'));
         const list = [];
         figs.forEach((fig) => {
@@ -1003,29 +1003,146 @@ function initSidebarStats(cfg) {
 }
 
 
-function initPaletteCopy() {
+function initColorTabs() {
     document.addEventListener('click', (e) => {
+        const tab = e.target.closest('[data-color-tab]');
+        if (!tab) return;
+        const key = tab.getAttribute('data-color-tab');
+        const card = tab.closest('.life-card') || document;
+        const tabs = card.querySelectorAll('[data-color-tab]');
+        const panels = card.querySelectorAll('[data-color-panel]');
+
+        tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((p) => {
+            const active = p.getAttribute('data-color-panel') === key;
+            p.classList.toggle('is-active', active);
+        });
+    });
+}
+
+
+function initPaletteCopy() {
+    function copyText(text, onDone) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).then(onDone).catch(onDone);
+        } else {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (_) {}
+            onDone();
+        }
+    }
+
+    function updateInspectPill(wrap, hex, name, role, copied) {
+        if (!wrap) return;
+        const pill = wrap.querySelector('.rb-inspect-pill');
+        if (!pill) return;
+        const dot = pill.querySelector('.rb-tt-dot');
+        const hexEl = pill.querySelector('.rb-tt-hex');
+        const nameEl = pill.querySelector('.rb-tt-name');
+        const actEl = pill.querySelector('.rb-tt-act');
+        if (dot) dot.style.background = hex;
+        if (hexEl) hexEl.textContent = hex;
+        if (nameEl) nameEl.textContent = role ? (name + ' · ' + role) : name;
+        if (actEl) actEl.textContent = copied ? 'Copied!' : 'Click to copy';
+        pill.classList.toggle('is-copied', Boolean(copied));
+    }
+
+    // Hover / keyboard focus inspection for Option A seamless ribbon
+    function handleSegFocus(seg) {
+        const wrap = seg.closest('.rb-wrap');
+        if (!wrap) return;
+        const hex = seg.getAttribute('data-copy-hex') || '';
+        const name = seg.getAttribute('data-color-name') || '';
+        const role = seg.getAttribute('data-color-role') || '';
+        wrap.querySelectorAll('.rb-seg.is-active').forEach((el) => {
+            if (el !== seg) el.classList.remove('is-active');
+        });
+        seg.classList.add('is-active');
+        updateInspectPill(wrap, hex, name, role, false);
+    }
+
+    document.addEventListener('mouseover', (e) => {
+        const seg = e.target.closest('.rb-seg[data-copy-hex]');
+        if (seg) handleSegFocus(seg);
+    });
+
+    document.addEventListener('focusin', (e) => {
+        const seg = e.target.closest('.rb-seg[data-copy-hex]');
+        if (seg) handleSegFocus(seg);
+    });
+
+    document.addEventListener('mouseout', (e) => {
+        const wrap = e.target.closest('.rb-wrap');
+        if (!wrap) return;
+        const related = e.relatedTarget;
+        if (related && wrap.contains(related)) return;
+        wrap.querySelectorAll('.rb-seg.is-active').forEach((el) => el.classList.remove('is-active'));
+    });
+
+    // Click-to-copy for ribbon segment, legacy palette chip, and "Copy Palette" button
+    document.addEventListener('click', (e) => {
+        const allBtn = e.target.closest('.copy-palette-btn[data-copy-palette]');
+        if (allBtn) {
+            const payload = allBtn.getAttribute('data-copy-palette');
+            const cnt = allBtn.getAttribute('data-count') || '';
+            const labelEl = allBtn.querySelector('span');
+            if (!payload) return;
+            copyText(payload, () => {
+                allBtn.classList.add('is-copied');
+                if (labelEl) labelEl.textContent = cnt ? ('Copied ' + cnt + ' colors!') : 'Copied!';
+                clearTimeout(allBtn._copyTimer);
+                allBtn._copyTimer = setTimeout(() => {
+                    allBtn.classList.remove('is-copied');
+                    if (labelEl) labelEl.textContent = 'Copy Palette';
+                }, 1400);
+            });
+            return;
+        }
+
+        const seg = e.target.closest('.rb-seg[data-copy-hex]');
+        if (seg) {
+            const wrap = seg.closest('.rb-wrap');
+            const hex = seg.getAttribute('data-copy-hex');
+            const name = seg.getAttribute('data-color-name') || '';
+            const role = seg.getAttribute('data-color-role') || '';
+            if (!hex) return;
+            handleSegFocus(seg);
+            copyText(hex, () => {
+                updateInspectPill(wrap, hex, name, role, true);
+                clearTimeout(wrap._copyTimer);
+                wrap._copyTimer = setTimeout(() => {
+                    updateInspectPill(wrap, hex, name, role, false);
+                }, 1150);
+            });
+            return;
+        }
+
         const chip = e.target.closest('.palette-chip[data-copy-hex]');
         if (!chip) return;
         const hex = chip.getAttribute('data-copy-hex');
         if (!hex) return;
         const hexEl = chip.querySelector('.palette-chip-hex');
         const origText = hexEl ? hexEl.textContent : hex;
-
-        function showCopied() {
+        copyText(hex, () => {
             chip.classList.add('is-copied');
             if (hexEl) hexEl.textContent = 'Copied!';
             setTimeout(() => {
                 chip.classList.remove('is-copied');
                 if (hexEl) hexEl.textContent = origText;
             }, 1050);
-        }
-
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            navigator.clipboard.writeText(hex).then(showCopied).catch(showCopied);
-        } else {
-            showCopied();
-        }
+        });
     });
 }
 
@@ -1033,6 +1150,7 @@ function initPaletteCopy() {
 window.addEventListener('DOMContentLoaded', () => {
     initLightbox();
     initTravelTabs();
+    initColorTabs();
     initPaletteCopy();
     const musicCtrl = initMusicPlayer();
 
