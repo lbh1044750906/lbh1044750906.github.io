@@ -1,6 +1,115 @@
 <div class="life-stack">
 
-<!-- ==================== 1. Cue Sports (Snooker & Chinese Eight-Ball) ==================== -->
+<!-- ==================== 1. Color Theory in Art Design ==================== -->
+<article class="life-card" id="hobby-color">
+<div class="life-card-head">
+<div class="life-card-title">
+<span class="life-ico-group"><svg class="life-ico" width="20" height="20" viewBox="0 0 64 64"  aria-hidden="true"><defs><linearGradient id="hb_ctBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f7fa"/><stop offset="1" stop-color="#e5eaf1"/></linearGradient></defs><circle cx="32" cy="32" r="29.5" fill="url(#hb_ctBg)"/><circle cx="32" cy="32" r="28.8" fill="none" stroke="#cbd5e1" stroke-opacity="0.65" stroke-width="1.2"/><circle cx="32" cy="22.5" r="12.6" fill="#fb7185" fill-opacity="0.82"/><circle cx="23.4" cy="37.2" r="12.6" fill="#38bdf8" fill-opacity="0.82"/><circle cx="40.6" cy="37.2" r="12.6" fill="#fbbf24" fill-opacity="0.84"/><circle cx="32" cy="32.4" r="4.6" fill="#fffdf6" fill-opacity="0.94"/><circle cx="32" cy="32" r="28" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.1"/></svg></span>
+<span>Color Theory in Art Design</span>
+</div>
+<span class="life-card-tag">Visual Aesthetics</span>
+</div>
+
+<p class="life-intro">Interested in color theory, layout balance, and minimalist interface aesthetics, with a preference for low-saturation academic figures and neutral matte frosted-glass textures. Both the visual design of this homepage and the palettes of my paper architecture figures are crafted by hand.</p>
+
+<div class="color-showcases">
+<!-- Showcase 1: DisGAR Framework & Extracted Palette (click figure to zoom, click any swatch to copy #HEX) -->
+<div class="color-showcase">
+<div class="color-showcase-head">
+<span class="life-badge">EMNLP 2026 · DisGAR</span>
+<span class="color-showcase-title">Method Overview Figure &amp; Extracted Color Palette</span>
+</div>
+
+<figure class="life-photo color-figure" data-caption="DisGAR Framework Overview · Low-Saturation Academic Palette">
+<img src="static/assets/img/hobbies/color-disgar-framework.png" alt="DisGAR Framework Overview Figure" loading="lazy">
+<figcaption class="color-zoom-hint"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg><span>Click to zoom</span></figcaption>
+</figure>
+
+<div class="palette-strip" aria-label="Extracted colors from DisGAR framework figure">
+<button type="button" class="palette-chip" data-copy-hex="#DCE7F1" title="Click to copy #DCE7F1 · RGB(220, 231, 241)">
+<span class="palette-chip-color" style="background:#DCE7F1;"></span>
+<span class="palette-chip-info">
+<code class="palette-chip-hex">#DCE7F1</code>
+<span class="palette-chip-name">Ice Mist</span>
+</span>
+</button>
+<button type="button" class="palette-chip" data-copy-hex="#DEEBD4" title="Click to copy #DEEBD4 · RGB(222, 235, 212)">
+<span class="palette-chip-color" style="background:#DEEBD4;"></span>
+<span class="palette-chip-info">
+<code class="palette-chip-hex">#DEEBD4</code>
+<span class="palette-chip-name">Pale Sage</span>
+</span>
+</button>
+<button type="button" class="palette-chip" data-copy-hex="#F4F1E3" title="Click to copy #F4F1E3 · RGB(244, 241, 227)">
+<span class="palette-chip-color" style="background:#F4F1E3;"></span>
+<span class="palette-chip-info">
+<code class="palette-chip-hex">#F4F1E3</code>
+<span class="palette-chip-name">Warm Cream</span>
+</span>
+</button>
+<button type="button" class="palette-chip" data-copy-hex="#FFEBD0" title="Click to copy #FFEBD0 · RGB(255, 235, 208)">
+<span class="palette-chip-color" style="background:#FFEBD0;"></span>
+<span class="palette-chip-info">
+<code class="palette-chip-hex">#FFEBD0</code>
+<span class="palette-chip-name">Soft Apricot</span>
+</span>
+</button>
+<button type="button" class="palette-chip" data-copy-hex="#5C87A9" title="Click to copy #5C87A9 · RGB(92, 135, 169)">
+<span class="palette-chip-color" style="background:#5C87A9;"></span>
+<span class="palette-chip-info">
+<code class="palette-chip-hex">#5C87A9</code>
+<span class="palette-chip-name">Slate Blue</span>
+</span>
+</button>
+<button type="button" class="palette-chip" data-copy-hex="#EAAE82" title="Click to copy #EAAE82 · RGB(234, 174, 130)">
+<span class="palette-chip-color" style="background:#EAAE82;"></span>
+<span class="palette-chip-info">
+<code class="palette-chip-hex">#EAAE82</code>
+<span class="palette-chip-name">Warm Peach</span>
+</span>
+</button>
+<button type="button" class="palette-chip" data-copy-hex="#43BCAC" title="Click to copy #43BCAC · RGB(67, 188, 172)">
+<span class="palette-chip-color" style="background:#43BCAC;"></span>
+<span class="palette-chip-info">
+<code class="palette-chip-hex">#43BCAC</code>
+<span class="palette-chip-name">Mint Teal</span>
+</span>
+</button>
+<button type="button" class="palette-chip" data-copy-hex="#BBD7AE" title="Click to copy #BBD7AE · RGB(187, 215, 174)">
+<span class="palette-chip-color" style="background:#BBD7AE;"></span>
+<span class="palette-chip-info">
+<code class="palette-chip-hex">#BBD7AE</code>
+<span class="palette-chip-name">Sage Green</span>
+</span>
+</button>
+</div>
+</div>
+
+<!-- To add another paper figure + extracted color palette, copy and uncomment below:
+<div class="color-showcase">
+<div class="color-showcase-head">
+<span class="life-badge">Venue · Paper</span>
+<span class="color-showcase-title">Figure Title &amp; Extracted Palette</span>
+</div>
+<figure class="life-photo color-figure" data-caption="Paper Figure Caption">
+<img src="static/assets/img/hobbies/color-next-figure.png" alt="Paper figure" loading="lazy">
+<figcaption class="color-zoom-hint"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg><span>Click to zoom</span></figcaption>
+</figure>
+<div class="palette-strip">
+<button type="button" class="palette-chip" data-copy-hex="#DDE8F2" title="Click to copy #DDE8F2">
+<span class="palette-chip-color" style="background:#DDE8F2;"></span>
+<span class="palette-chip-info">
+<code class="palette-chip-hex">#DDE8F2</code>
+<span class="palette-chip-name">Ice Mist</span>
+</span>
+</button>
+</div>
+</div>
+      -->
+</div>
+</article>
+
+<!-- ==================== 2. Cue Sports (Snooker & Chinese Eight-Ball) ==================== -->
 <article class="life-card" id="hobby-cue">
 <div class="life-card-head">
 <div class="life-card-title">
@@ -71,7 +180,7 @@
 </div>
 </article>
 
-<!-- ==================== 2. Traveling ==================== -->
+<!-- ==================== 3. Traveling ==================== -->
 <article class="life-card" id="hobby-traveling">
 <div class="life-card-head">
 <div class="life-card-title">
@@ -201,7 +310,7 @@
 </div>
 </article>
 
-<!-- ==================== 3. Singing ==================== -->
+<!-- ==================== 4. Singing ==================== -->
 <article class="life-card" id="hobby-singing">
 <div class="life-card-head">
 <div class="life-card-title">
@@ -267,69 +376,6 @@
 </figure>
 </div>
     -->
-</article>
-
-<!-- ==================== 4. Color Theory in Art Design ==================== -->
-<article class="life-card" id="hobby-color">
-<div class="life-card-head">
-<div class="life-card-title">
-<span class="life-ico-group"><svg class="life-ico" width="20" height="20" viewBox="0 0 64 64"  aria-hidden="true"><defs><linearGradient id="hb_ctBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f7fa"/><stop offset="1" stop-color="#e5eaf1"/></linearGradient></defs><circle cx="32" cy="32" r="29.5" fill="url(#hb_ctBg)"/><circle cx="32" cy="32" r="28.8" fill="none" stroke="#cbd5e1" stroke-opacity="0.65" stroke-width="1.2"/><circle cx="32" cy="22.5" r="12.6" fill="#fb7185" fill-opacity="0.82"/><circle cx="23.4" cy="37.2" r="12.6" fill="#38bdf8" fill-opacity="0.82"/><circle cx="40.6" cy="37.2" r="12.6" fill="#fbbf24" fill-opacity="0.84"/><circle cx="32" cy="32.4" r="4.6" fill="#fffdf6" fill-opacity="0.94"/><circle cx="32" cy="32" r="28" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.1"/></svg></span>
-<span>Color Theory in Art Design</span>
-</div>
-<span class="life-card-tag">Visual Aesthetics</span>
-</div>
-
-<p class="life-intro">Interested in color theory, layout balance, and minimalist interface aesthetics, with a preference for low-saturation academic figures and neutral matte frosted-glass textures. Both the visual design of this homepage and the palettes of my paper architecture figures are crafted by hand.</p>
-
-<div class="life-swatches" aria-label="Favorite color palette">
-<div class="life-swatch">
-<span class="swatch-chip" style="background:#1e3a5f;"></span>
-<span class="swatch-meta"><strong>Deep Slate</strong><code>#1E3A5F</code><code class="swatch-rgb">RGB(30, 58, 95)</code></span>
-</div>
-<div class="life-swatch">
-<span class="swatch-chip" style="background:#7d9ec4;"></span>
-<span class="swatch-meta"><strong>Ice Blue</strong><code>#7D9EC4</code><code class="swatch-rgb">RGB(125, 158, 196)</code></span>
-</div>
-<div class="life-swatch">
-<span class="swatch-chip" style="background:#a3c1ad;"></span>
-<span class="swatch-meta"><strong>Sage Green</strong><code>#A3C1AD</code><code class="swatch-rgb">RGB(163, 193, 173)</code></span>
-</div>
-<div class="life-swatch">
-<span class="swatch-chip" style="background:#f4f6f9;"></span>
-<span class="swatch-meta"><strong>Matte Frost</strong><code>#F4F6F9</code><code class="swatch-rgb">RGB(244, 246, 249)</code></span>
-</div>
-<!-- Duplicate a swatch block below to add more colors (auto-wraps in 4 columns):
-<div class="life-swatch">
-<span class="swatch-chip" style="background:#d98818;"></span>
-<span class="swatch-meta"><strong>Warm Amber</strong><code>#D98818</code><code class="swatch-rgb">RGB(217, 136, 24)</code></span>
-</div>
-      -->
-</div>
-
-<!-- Reserved gallery for color-block graphics and visual design references -->
-<div class="life-gallery">
-<div class="life-photo-slot" aria-label="Reserved color palette image slot 1">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10.5" r="1.5"/><path d="M21 15l-4.5-4.5L9 18"/></svg>
-<span class="slot-title">Color Palette Swatch 01</span>
-<span class="slot-hint">Reserved swatch image · static/assets/img/hobbies/</span>
-</div>
-<div class="life-photo-slot" aria-label="Reserved color palette image slot 2">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10.5" r="1.5"/><path d="M21 15l-4.5-4.5L9 18"/></svg>
-<span class="slot-title">Color Palette Swatch 02</span>
-<span class="slot-hint">Reserved mood board · static/assets/img/hobbies/</span>
-</div>
-<div class="life-photo-slot" aria-label="Reserved visual design reference slot 3">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10.5" r="1.5"/><path d="M21 15l-4.5-4.5L9 18"/></svg>
-<span class="slot-title">Visual &amp; Figure Palette</span>
-<span class="slot-hint">Reserved design reference · expandable</span>
-</div>
-<!-- Example: replace any slot above with a figure block to enable lightbox preview:
-<figure class="life-photo" data-caption="Ice Blue & Sage Green · Low-Saturation Academic Palette">
-<img src="static/assets/img/hobbies/color-palette-01.jpg" alt="Academic color palette swatch" loading="lazy">
-<figcaption>Ice Blue &amp; Sage Palette</figcaption>
-</figure>
-      -->
-</div>
 </article>
 
 </div>

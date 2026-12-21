@@ -2156,6 +2156,158 @@ body {
     vertical-align: -1px;
 }
 
+/* Color Theory Figure Showcase & Extracted Palette Strip */
+.color-showcases {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.color-showcase {
+    padding: 13px 14px 14px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(15, 23, 42, 0.065);
+}
+
+.color-showcase-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 10px;
+}
+
+.color-showcase-head .life-badge {
+    margin-top: 0;
+}
+
+.color-showcase-title {
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: #464e5c;
+}
+
+.life-photo.color-figure {
+    aspect-ratio: auto;
+    width: 100%;
+    padding: 10px 12px;
+    background: #ffffff;
+    border-radius: 11px;
+    border: 1px solid rgba(15, 23, 42, 0.075);
+    -webkit-box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.08);
+}
+
+.life-photo.color-figure img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 4px;
+}
+
+.life-photo.color-figure {
+    cursor: zoom-in;
+}
+
+.life-photo.color-figure figcaption {
+    left: auto;
+    right: 10px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    font-size: 0.7rem;
+    opacity: 0;
+    transform: translateY(3px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .life-photo.color-figure:hover {
+        transform: translateY(-1px);
+    }
+
+    .life-photo.color-figure:hover img {
+        transform: scale(1.012);
+    }
+
+    .life-photo.color-figure:hover figcaption {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.palette-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 11px;
+}
+
+.palette-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 9px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.075);
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--sans);
+    transition:
+        border-color 0.16s ease,
+        background-color 0.16s ease,
+        transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.palette-chip:hover {
+    border-color: rgba(30, 58, 95, 0.24);
+    transform: translateY(-1px);
+}
+
+.palette-chip.is-copied {
+    border-color: rgba(24, 155, 124, 0.45);
+    background: rgba(238, 250, 246, 0.72);
+}
+
+.palette-chip-color {
+    width: 24px;
+    height: 28px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    border: 1px solid rgba(15, 23, 42, 0.10);
+}
+
+.palette-chip-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.24;
+}
+
+.palette-chip-hex {
+    font-family: var(--mono);
+    font-size: 0.71rem;
+    font-weight: 600;
+    color: #262c36;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.palette-chip-name {
+    font-size: 0.63rem;
+    color: #7c8594;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 /* Color Theory Swatch Strip */
 .life-swatches {
     display: grid;
@@ -2375,6 +2527,24 @@ body.lb-scroll-lock {
     border: 1px solid rgba(255, 255, 255, 0.92);
 }
 
+/* Wide-figure enlargement mode (for academic method diagrams / wide figures) */
+.photo-lightbox.is-wide-mode .lb-slide-frame {
+    width: 100%;
+    padding: 12px;
+    background-color: rgba(252, 253, 255, 0.96);
+}
+
+.photo-lightbox.is-wide-mode .lb-slide-frame img {
+    width: 100%;
+    max-height: 78vh;
+    background: #ffffff;
+    border-radius: 10px;
+}
+
+.photo-lightbox.is-wide-mode .lb-slide.is-active .lb-slide-frame {
+    cursor: zoom-out;
+}
+
 /* Left / Right floating frosted navigation arrows */
 .lb-nav {
     position: absolute;
@@ -2591,6 +2761,14 @@ body.lb-scroll-lock {
         border-radius: 10px;
     }
 
+    .photo-lightbox.is-wide-mode .lb-slide-frame {
+        padding: 8px;
+    }
+
+    .photo-lightbox.is-wide-mode .lb-slide-frame img {
+        max-height: 74vh;
+    }
+
     .lb-footer {
         padding: 0 12px 16px;
         gap: 8px;
@@ -2612,7 +2790,8 @@ body.lb-scroll-lock {
         gap: 7px;
     }
 
-    .life-swatches {
+    .life-swatches,
+    .palette-strip {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

@@ -291,6 +291,7 @@ function initLightbox() {
     let thumbEls = [];
     let activeIndex = 0;
     let isOpen = false;
+    let isWideMode = false;
     let isDragging = false;
     let dragStartX = 0;
     let dragStartY = 0;
@@ -310,11 +311,13 @@ function initLightbox() {
             if (!pic || !pic.getAttribute('src')) return;
             const figcap = fig.querySelector('figcaption');
             const cap = fig.getAttribute('data-caption') || (figcap ? figcap.textContent.trim() : '') || pic.alt || '';
+            const naturalWide = pic.naturalWidth && pic.naturalHeight && (pic.naturalWidth / pic.naturalHeight > 1.85);
             list.push({
                 el: fig,
                 src: pic.src,
                 alt: pic.alt || cap,
-                caption: cap
+                caption: cap,
+                isWide: fig.classList.contains('color-figure') || Boolean(naturalWide)
             });
         });
         return list;
@@ -323,9 +326,22 @@ function initLightbox() {
     function getMetrics() {
         const vw = window.innerWidth || 1280;
         const isMobile = vw <= 720;
-        const cardW = isMobile
-            ? Math.min(460, Math.round(vw * 0.78))
-            : Math.min(720, Math.round(vw * 0.54));
+        let cardW;
+        if (isWideMode) {
+            if (items.length <= 1) {
+                cardW = isMobile
+                    ? Math.round(vw * 0.94)
+                    : Math.min(1360, Math.round(vw * 0.90));
+            } else {
+                cardW = isMobile
+                    ? Math.round(vw * 0.86)
+                    : Math.min(1160, Math.round(vw * 0.78));
+            }
+        } else {
+            cardW = isMobile
+                ? Math.min(460, Math.round(vw * 0.78))
+                : Math.min(720, Math.round(vw * 0.54));
+        }
         const s1 = isMobile ? 0.80 : 0.76;
         const s2 = isMobile ? 0.62 : 0.58;
         const gap = isMobile ? 14 : 26;
@@ -476,6 +492,8 @@ function initLightbox() {
         if (!items.length) return;
         const foundIdx = items.findIndex((it) => it.el === targetFig);
         activeIndex = foundIdx >= 0 ? foundIdx : 0;
+        isWideMode = Boolean(items[activeIndex] && items[activeIndex].isWide);
+        lightbox.classList.toggle('is-wide-mode', isWideMode);
 
         buildGalleryDOM();
         // Position slides instantly without intro sweep, then fade lightbox in
@@ -497,7 +515,8 @@ function initLightbox() {
         isDragging = false;
         stage.classList.remove('is-dragging');
         document.body.classList.remove('lb-scroll-lock');
-        lightbox.classList.remove('is-open');
+        lightbox.classList.remove('is-open', 'is-wide-mode');
+        isWideMode = false;
         lightbox.setAttribute('aria-hidden', 'true');
     }
 
@@ -632,6 +651,8 @@ function initLightbox() {
             const idx = Number(slide.getAttribute('data-index'));
             if (Number.isFinite(idx) && idx !== activeIndex) {
                 goTo(idx);
+            } else if (isWideMode && items.length <= 1) {
+                closeBox();
             }
             return;
         }
@@ -864,9 +885,37 @@ function initSidebarStats(cfg) {
 }
 
 
+function initPaletteCopy() {
+    document.addEventListener('click', (e) => {
+        const chip = e.target.closest('.palette-chip[data-copy-hex]');
+        if (!chip) return;
+        const hex = chip.getAttribute('data-copy-hex');
+        if (!hex) return;
+        const hexEl = chip.querySelector('.palette-chip-hex');
+        const origText = hexEl ? hexEl.textContent : hex;
+
+        function showCopied() {
+            chip.classList.add('is-copied');
+            if (hexEl) hexEl.textContent = 'Copied!';
+            setTimeout(() => {
+                chip.classList.remove('is-copied');
+                if (hexEl) hexEl.textContent = origText;
+            }, 1050);
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(hex).then(showCopied).catch(showCopied);
+        } else {
+            showCopied();
+        }
+    });
+}
+
+
 window.addEventListener('DOMContentLoaded', () => {
     initLightbox();
     initTravelTabs();
+    initPaletteCopy();
     const musicCtrl = initMusicPlayer();
 
     /* ---- Load YAML config ---- */
